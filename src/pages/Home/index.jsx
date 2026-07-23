@@ -405,18 +405,18 @@ export const Home = () => {
               return (
                 <div 
                   key={idx} 
-                  className="bg-[#13161f] rounded-2xl p-8 flex flex-col items-start justify-center border border-white/5 shadow-2xl hover:-translate-y-1 transition-transform duration-300"
+                  className="bg-[#13161f] hover:bg-white group rounded-2xl p-8 flex flex-col items-start justify-center border border-white/5 hover:border-slate-200 shadow-2xl hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-navy-900/50 flex items-center justify-center text-gold-500 mb-6 border border-white/5">
+                  <div className="w-10 h-10 rounded-xl bg-navy-900/50 group-hover:bg-gold-500/10 flex items-center justify-center text-gold-500 mb-6 border border-white/5 group-hover:border-gold-500/20 transition-colors">
                     <Icon className="text-lg" />
                   </div>
-                  <h3 className="text-3xl sm:text-4xl font-serif font-black text-white mb-2">
+                  <h3 className="text-3xl sm:text-4xl font-serif font-black text-white group-hover:text-navy-950 transition-colors mb-2">
                     <AnimatedCounter value={stat.number} />
                   </h3>
-                  <p className="text-[10px] sm:text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">
+                  <p className="text-[10px] sm:text-xs text-slate-400 group-hover:text-slate-500 font-bold uppercase tracking-wider transition-colors mb-2">
                     {stat.label}
                   </p>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-500 group-hover:text-slate-600 transition-colors leading-relaxed">
                     {idx === 0 && "Industry-leading successful claim settlement ratio."}
                     {idx === 1 && "Total financial value of claims honored seamlessly."}
                     {idx === 2 && "Families and businesses trusting us with their future."}
@@ -575,15 +575,15 @@ export const Home = () => {
               return (
                 <div
                   key={idx}
-                  className="relative bg-[#13161f] rounded-2xl pt-10 px-8 pb-8 mt-6 text-left space-y-4 hover:-translate-y-1 transition-transform duration-300 border border-white/5 shadow-2xl group"
+                  className="relative bg-[#13161f] hover:bg-white group rounded-2xl pt-10 px-8 pb-8 mt-6 text-left space-y-4 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/5 hover:border-slate-200 shadow-2xl"
                 >
-                  <div className="absolute -top-6 left-8 w-12 h-12 bg-[#1a1f2e] text-gold-500 flex items-center justify-center rounded-xl group-hover:scale-110 transition-transform border border-gold-500/20 shadow-lg">
+                  <div className="absolute -top-6 left-8 w-12 h-12 bg-[#1a1f2e] group-hover:bg-gold-500/10 text-gold-500 flex items-center justify-center rounded-xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 border border-gold-500/20 shadow-lg">
                     <Icon className="text-xl" />
                   </div>
-                  <h3 className="text-xl font-serif font-black text-white">
+                  <h3 className="text-xl font-serif font-black text-white group-hover:text-navy-950 transition-colors">
                     {val.title}
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-400 group-hover:text-slate-600 transition-colors leading-relaxed">
                     {val.description}
                   </p>
                 </div>

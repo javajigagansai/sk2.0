@@ -91,7 +91,7 @@ export const Navbar = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className={`text-sm font-bold transition-all duration-300 hover:text-gold-500 hover:scale-105 active:scale-95 transform glow-nav-item ${
+                className={`text-sm font-bold whitespace-nowrap transition-all duration-300 hover:text-gold-500 hover:scale-105 active:scale-95 transform glow-nav-item ${
                   isActive(link.path)
                     ? 'text-gold-500 active'
                     : showDarkNavbar 
