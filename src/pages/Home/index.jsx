@@ -444,42 +444,42 @@ export const Home = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block">
+          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
+            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
               <FaShieldAlt className="text-xl text-gold-500" />
             </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider">{t('card_1_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_1_title')}</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
               {t('card_1_desc')}
             </p>
           </div>
 
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block">
+          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
+            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
               <FaHeartbeat className="text-xl text-gold-500" />
             </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider">{t('card_2_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_2_title')}</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
               {t('card_2_desc')}
             </p>
           </div>
 
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block">
+          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
+            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
               <FaUserShield className="text-xl text-gold-500" />
             </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider">{t('card_3_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_3_title')}</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
               {t('card_3_desc')}
             </p>
           </div>
 
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block">
+          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
+            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
               <FaCar className="text-xl text-gold-500" />
             </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider">{t('card_4_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_4_title')}</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
               {t('card_4_desc')}
             </p>
           </div>
@@ -610,13 +610,13 @@ export const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t, idx) => (
-              <div key={idx} className="bg-white dark:bg-navy-900/60 border border-slate-200 dark:border-white/5 hover:border-gold-500/30 rounded-2xl p-6 text-left space-y-4 flex flex-col justify-between shadow-sm hover:shadow-[0_10px_30px_rgba(216,75,0,0.1)] transition-all group">
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">
+              <div key={idx} className="bg-white dark:bg-navy-900/60 border border-slate-200 dark:border-white/5 hover:border-gold-500/50 rounded-2xl p-6 text-left space-y-4 flex flex-col justify-between shadow-sm hover:shadow-[0_10px_30px_rgba(216,75,0,0.2)] transition-all duration-300 group hover:bg-gradient-to-br hover:from-[#0b0e14] hover:via-navy-900 hover:to-orange-600 cursor-pointer">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic group-hover:text-white transition-colors duration-300">
                   "{t.quote}"
                 </p>
-                <div className="pt-2 border-t border-slate-100 dark:border-white/5">
-                  <h4 className="text-xs font-bold text-navy-950 dark:text-white">{t.author}</h4>
-                  <p className="text-[10px] text-slate-500 mt-1">{t.role}</p>
+                <div className="pt-2 border-t border-slate-100 dark:border-white/5 group-hover:border-white/20 transition-colors duration-300">
+                  <h4 className="text-xs font-bold text-navy-950 dark:text-white group-hover:text-white transition-colors duration-300">{t.author}</h4>
+                  <p className="text-[10px] text-slate-500 group-hover:text-slate-200 mt-1 transition-colors duration-300">{t.role}</p>
                 </div>
               </div>
             ))}

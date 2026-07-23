@@ -5,6 +5,34 @@ import { useTranslation } from '../../context/LanguageContext';
 import { FaAward, FaCalendarAlt, FaShieldAlt, FaUsers, FaChartLine, FaRegClock, FaTimes, FaSearchPlus, FaHeartbeat, FaHome, FaLinkedin, FaInstagram, FaTrophy } from 'react-icons/fa';
 import { subscribeToCollection } from '../../services/firebaseService';
 
+const SocialButton = ({ href, text, colorClass, bgHoverClass }) => {
+  const [isClicked, setIsClicked] = useState(false);
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    setIsClicked(true);
+    setTimeout(() => {
+      window.open(href, '_blank');
+      setIsClicked(false);
+    }, 600); // Fast fill before redirect
+  };
+
+  return (
+    <a 
+      href={href}
+      onClick={handleClick}
+      className={`group relative overflow-hidden inline-flex items-center justify-center py-2 px-4 rounded-xl border ${colorClass} text-[10px] font-extrabold uppercase tracking-wider text-center w-full shadow-sm`}
+    >
+      <div 
+        className={`absolute top-0 left-0 h-full w-full origin-left ${bgHoverClass} ${
+          isClicked ? 'scale-x-100 transition-transform duration-500 ease-out' : 'scale-x-0 group-hover:scale-x-100 transition-transform duration-[2000ms] ease-linear'
+        }`}
+      />
+      <span className="relative z-10 group-active:scale-95 transition-transform">{text}</span>
+    </a>
+  );
+};
+
 export const About = () => {
   const [selectedAward, setSelectedAward] = useState(null);
   const [kumuthaExpanded, setKumuthaExpanded] = useState(false);
@@ -165,10 +193,10 @@ export const About = () => {
       </div>
 
       {/* Core Values Section */}
-      <div className="space-y-8 text-center pt-8 border-t border-slate-200/50 dark:border-white/5">
+      <div className="bg-[#0b0e14] rounded-3xl p-8 sm:p-12 space-y-8 text-center shadow-2xl">
         <div className="space-y-2">
           {/* Removed Our Foundation text as requested */}
-          <h2 className="text-2xl font-bold text-navy-950 dark:text-white">
+          <h2 className="text-2xl font-bold text-white">
             Our Core Principles
           </h2>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -184,12 +212,12 @@ export const About = () => {
           ].map((val, idx) => {
             const Icon = val.icon;
             return (
-              <div key={idx} className="glass-panel dark:glass-panel-gold rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:scale-[1.02] transition-transform duration-300">
-                <div className="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-lg">
+              <div key={idx} className="bg-[#13161f] hover:bg-white group rounded-2xl p-6 border border-white/5 hover:border-slate-200 space-y-4 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+                <div className="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-500 group-hover:bg-gold-500/20 flex items-center justify-center text-xl transition-colors duration-300">
                   <Icon />
                 </div>
-                <h3 className="text-xs font-extrabold text-navy-950 dark:text-white uppercase tracking-wider">{val.title}</h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">{val.desc}</p>
+                <h3 className="text-xs font-extrabold text-white group-hover:text-navy-950 uppercase tracking-wider transition-colors duration-300">{val.title}</h3>
+                <p className="text-[11px] text-slate-400 group-hover:text-slate-600 leading-relaxed font-medium transition-colors duration-300">{val.desc}</p>
               </div>
             );
           })}
@@ -490,19 +518,18 @@ export const About = () => {
                 >
                   @sk_smartinvestments
                 </a>
+                <span className="text-xs font-bold text-pink-500">@sk_smartinvestments</span>
               </div>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
               Join our Instagram community for real-time market updates, client testimonials, daily investment insights, and claims service announcements.
             </p>
-            <a 
-              href="https://www.instagram.com/sk_smartinvestments/"
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="inline-flex items-center justify-center py-2 px-4 rounded-xl border border-pink-500/30 text-pink-500 text-[10px] font-extrabold uppercase tracking-wider hover:bg-pink-500/5 transition-all text-center w-full shadow-sm"
-            >
-              Follow on Instagram
-            </a>
+            <SocialButton 
+              href="https://www.instagram.com/sksmart_investments/"
+              text="Follow on Instagram"
+              colorClass="border-pink-500/30 text-pink-500 hover:text-pink-600"
+              bgHoverClass="bg-pink-500/20"
+            />
           </div>
 
           {/* LinkedIn Card */}
@@ -526,14 +553,12 @@ export const About = () => {
             <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
               Connect with our corporate page for corporate partnerships, agent recruitment pathways, industry analyses, and company news.
             </p>
-            <a 
+            <SocialButton 
               href="https://www.linkedin.com/company/sksmartinvestments/"
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="inline-flex items-center justify-center py-2 px-4 rounded-xl border border-blue-500/30 text-blue-500 dark:text-blue-400 text-[10px] font-extrabold uppercase tracking-wider hover:bg-blue-500/5 transition-all text-center w-full shadow-sm"
-            >
-              Connect on LinkedIn
-            </a>
+              text="Connect on LinkedIn"
+              colorClass="border-blue-500/30 text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300"
+              bgHoverClass="bg-blue-500/20 dark:bg-blue-500/30"
+            />
           </div>
         </div>
       </div>
