@@ -60,7 +60,7 @@ const translations = {
 
     // Footer
     footer_desc: "Providing expert insurance and investment solutions built on trust and strategic planning.",
-    footer_rights: "© 2026 SK Smart Investments. All rights reserved. All mock operations are for demo purposes.",
+    footer_rights: "© 2026 SK Smart Investments.",
     footer_insurance: "Insurance",
     footer_company: "Company",
     footer_contact: "Contact Us",
@@ -296,7 +296,7 @@ const translations = {
 
     // Footer
     footer_desc: "నమ్మకం మరియు వ్యూహాత్మక ప్రణాళికపై నిర్మించబడిన నిపుణులైన బీమా మరియు పెట్టుబడి పరిష్కారాలను అందించడం.",
-    footer_rights: "© 2026 ఎస్కే స్మార్ట్ ఇన్వెస్ట్‌మెంట్స్. అన్ని హక్కులూ ప్రత్యేకించుకోవడమైనది. అన్ని మాక్ కార్యకలాపాలు కేవలం డెమో ప్రయోజనాల కోసం మాత్రమే.",
+    footer_rights: "© 2026 ఎస్కే స్మార్ట్ ఇన్వెస్ట్‌మెంట్స్.",
     footer_insurance: "బీమా",
     footer_company: "కంపెనీ",
     footer_contact: "మమ్మల్ని సంప్రదించండి",
@@ -414,7 +414,7 @@ const translations = {
 
     // Footer
     footer_desc: "വിശ്വാസത്തിലും തന്ത്രപരമായ ആസൂത്രണത്തിലും അധിഷ്ഠിതമായ വിദഗ്ദ്ധ ഇൻഷുറൻസ്, നിക്ഷേപ പരിഹാരങ്ങൾ നൽകുന്നു.",
-    footer_rights: "© 2026 എസ്‌കെ സ്മാർട്ട് ഇൻവെസ്റ്റ്‌മെന്റ്സ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. എല്ലാ മോക്ക് ഓപ്പറേഷനുകളും ഡെമോ ആവശ്യങ്ങൾക്ക് മാത്രമുള്ളതാണ്.",
+    footer_rights: "© 2026 എസ്‌കെ സ്മാർട്ട് ഇൻവെസ്റ്റ്‌മെന്റ്സ്.",
     footer_insurance: "ഇൻഷുറൻസ്",
     footer_company: "കമ്പനി",
     footer_contact: "ഞങ്ങളെ ബന്ധപ്പെടുക",
@@ -532,7 +532,7 @@ const translations = {
 
     // Footer
     footer_desc: "भरोसे और रणनीतिक योजना पर निर्मित विशेषज्ञ बीमा और निवेश समाधान प्रदान करना।",
-    footer_rights: "© 2026 एसके स्मार्ट इन्वेस्टमेंट्स। सर्वाधिकार सुरक्षित। सभी मॉक ऑपरेशन केवल प्रदर्शन के उद्देश्य से हैं।",
+    footer_rights: "© 2026 एसके स्मार्ट इन्वेस्टमेंट्स।",
     footer_insurance: "बीमा",
     footer_company: "कंपनी",
     footer_contact: "संपर्क करें",

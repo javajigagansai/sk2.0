@@ -6,6 +6,96 @@ import { Button } from '../../components/ui/Button';
 import { FaShieldAlt, FaHeartbeat, FaCar, FaUserShield, FaHandshake, FaAward, FaStar, FaTrophy } from 'react-icons/fa';
 import { subscribeToCollection } from '../../services/firebaseService';
 
+import { useRef } from 'react';
+
+const AnimatedCounter = ({ value, duration = 1.5 }) => {
+  const [displayValue, setDisplayValue] = React.useState('');
+  const elementRef = useRef(null);
+  const animatedRef = useRef(false);
+
+  useEffect(() => {
+    let prefix = '';
+    let suffix = '';
+    let numericString = '';
+    
+    const str = String(value);
+    
+    if (str.startsWith('₹')) {
+      prefix = '₹';
+      numericString = str.substring(1);
+    } else {
+      numericString = str;
+    }
+    
+    if (numericString.endsWith('M+')) {
+      suffix = 'M+';
+      numericString = numericString.substring(0, numericString.length - 2);
+    } else if (numericString.endsWith('%')) {
+      suffix = '%';
+      numericString = numericString.substring(0, numericString.length - 1);
+    } else if (numericString.endsWith('+')) {
+      suffix = '+';
+      numericString = numericString.substring(0, numericString.length - 1);
+    } else if (numericString.includes(' / ')) {
+      const parts = numericString.split(' / ');
+      numericString = parts[0];
+      suffix = ' / ' + parts[1];
+    }
+    
+    const cleanNumStr = numericString.replace(/,/g, '');
+    const targetNum = parseFloat(cleanNumStr);
+    
+    if (isNaN(targetNum)) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry.isIntersecting && !animatedRef.current) {
+        animatedRef.current = true;
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
+          const currentVal = progress * targetNum;
+          
+          let formattedVal = '';
+          if (cleanNumStr.includes('.')) {
+            const decimals = cleanNumStr.split('.')[1].length;
+            formattedVal = currentVal.toFixed(decimals);
+          } else {
+            formattedVal = Math.floor(currentVal).toString();
+          }
+          
+          if (value.includes(',')) {
+            formattedVal = Math.floor(currentVal).toLocaleString('en-US');
+          }
+          
+          setDisplayValue(`${prefix}${formattedVal}${suffix}`);
+          
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            setDisplayValue(value);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+    }, { threshold: 0.1 });
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [value, duration]);
+
+  return <span ref={elementRef}>{displayValue || value}</span>;
+};
+
 export const Home = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -212,10 +302,10 @@ export const Home = () => {
   };
 
   const stats = [
-    { number: '98.7%', label: t('claims_rate') },
-    { number: '₹420M+', label: t('claims_disbursed') },
-    { number: '150,000+', label: t('clients_protected') },
-    { number: '4.9 / 5', label: t('avg_rating') }
+    { number: '98.7%', label: t('claims_rate'), icon: FaShieldAlt },
+    { number: '₹420M+', label: t('claims_disbursed'), icon: FaHandshake },
+    { number: '150,000+', label: t('clients_protected'), icon: FaUserShield },
+    { number: '4.9 / 5', label: t('avg_rating'), icon: FaAward }
   ];
 
   const values = [
@@ -256,17 +346,28 @@ export const Home = () => {
 
       {/* Counters Stats Strip */}
       <section className="max-w-7xl mx-auto px-4">
-        <div className="glass-panel dark:glass-panel-gold rounded-3xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 shadow-xl">
-          {stats.map((stat, idx) => (
-            <div key={idx} className="text-center space-y-1">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-950 dark:text-white gold-gradient-text">
-                {stat.number}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider">
-                {stat.label}
-              </p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {stats.map((stat, idx) => {
+            const Icon = stat.icon;
+            return (
+              <div 
+                key={idx} 
+                className="glass-panel dark:glass-panel-gold rounded-3xl p-6 flex items-center justify-between border border-slate-200/40 dark:border-white/5 shadow-lg hover:shadow-xl hover:scale-[1.03] transition-all duration-300 transform group"
+              >
+                <div className="space-y-1 text-left">
+                  <h3 className="text-2xl sm:text-3xl font-black text-navy-955 dark:text-white gold-gradient-text">
+                    <AnimatedCounter value={stat.number} />
+                  </h3>
+                  <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">
+                    {stat.label}
+                  </p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:bg-gold-500/20 transition-all shadow-sm border border-gold-500/15">
+                  <Icon />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
