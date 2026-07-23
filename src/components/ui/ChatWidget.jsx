@@ -15,10 +15,12 @@ export const ChatWidget = () => {
   const messagesEndRef = useRef(null);
 
   const quickQueries = [
-    { text: 'About SK Smart / MD', reply: 'SK Smart Investments is a premier insurance and financial planning firm managed by MD Prakash Gajendiran at Kanchipuram. We distribute Tata AIA, LIC, HDFC Life, and more. Redirecting you to our About Us page...' },
-    { text: 'Check Claim Status', reply: 'To check your claims, please sign in and visit your Customer Dashboard. Active validation statuses are visible on the Claims tab.' },
-    { text: 'Calculate Policy Premium', reply: 'You can estimate policy premiums by visiting our Premium Calculator page, which also features our new Mutual Fund SIP calculator!' },
-    { text: 'Contact Corporate Office', reply: 'Our headquarters is at # 104, MD Plaza, 1st Floor, West Raja Street, Kanchipuram - 631502. Email: skinvestments2025@gmail.com.' }
+    { text: 'About SK Smart / MD', reply: 'SK Smart Investments is a premier insurance and financial planning firm managed by MD Prakash Gajendiran at Kanchipuram. We distribute Tata AIA, LIC, HDFC Life, and more. Redirecting you to our About Us page...', path: '/about' },
+    { text: 'Check Claim Status', reply: 'To check your claims, please sign in and visit your Customer Dashboard. Active validation statuses are visible on the Claims tab.', path: '/dashboard' },
+    { text: 'Calculate Policy Premium', reply: 'You can estimate policy premiums by visiting our Premium Calculator page, which also features our new Mutual Fund SIP calculator!', path: '/calculator' },
+    { text: 'Suggest a Health Plan', reply: 'We offer comprehensive Health Care policies, including family floaters and critical illness covers. Redirecting you to our Plans page...', path: '/plans' },
+    { text: 'Need a Child Plan', reply: 'Secure your child\'s education and future with our dedicated Child Plans that offer maturity benefits and premium waivers. Let me show you...', path: '/plans' },
+    { text: 'Contact Corporate Office', reply: 'Our headquarters is at # 104, MD Plaza, 1st Floor, West Raja Street, Kanchipuram - 631502. Email: skinvestments2025@gmail.com.', path: '/support' }
   ];
 
   const scrollToBottom = () => {
@@ -48,27 +50,32 @@ export const ChatWidget = () => {
     setIsTyping(true);
 
     // Determine reply
-    let replyText = "Thank you for reaching out! An underwriting representative has been notified and will contact you via email shortly.";
-    let shouldRedirectAbout = false;
+    let replyText = "I'm sorry, I couldn't quite understand that. You can choose from one of the quick queries below or chat with us on WhatsApp for more complex issues!";
+    let redirectPath = null;
 
     const queryText = text.toLowerCase();
     const matchingQuery = quickQueries.find(q => q.text.toLowerCase() === queryText);
 
     if (matchingQuery) {
       replyText = matchingQuery.reply;
-      if (matchingQuery.text === 'About SK Smart / MD') {
-        shouldRedirectAbout = true;
-      }
-    } else if (
-      queryText.includes('sk') || 
-      queryText.includes('company') || 
-      queryText.includes('about') || 
-      queryText.includes('details') || 
-      queryText.includes('director') || 
-      queryText.includes('prakash')
-    ) {
-      replyText = "SK Smart Investments is a premier insurance and financial planning firm managed by MD Prakash Gajendiran at Kanchipuram. We distribute Tata AIA, LIC, HDFC Life, and more. Redirecting you to our About Us page...";
-      shouldRedirectAbout = true;
+      redirectPath = matchingQuery.path;
+    } else if (/^(hi|hello|hey|greetings|how are you|good morning|good afternoon|good evening)/i.test(queryText)) {
+      replyText = "Hello there! 👋 I am your friendly SK Smart AI Assistant. Let me know what you are looking for today, whether it's calculating premiums, exploring plans, or learning about us!";
+    } else if (queryText.includes('plan') || queryText.includes('suggest') || queryText.includes('health') || queryText.includes('child') || queryText.includes('motor') || queryText.includes('pension')) {
+      replyText = "We offer a wide range of plans including Term Insurance, ULIPs, Health Care, Child Plans, and more! Let me take you to our Plans section where you can find the perfect match for your needs.";
+      redirectPath = '/plans';
+    } else if (queryText.includes('calculate') || queryText.includes('premium') || queryText.includes('sip') || queryText.includes('calculator') || queryText.includes('ai profiler')) {
+      replyText = "Sure! We have a dedicated suite of calculators for Life Insurance, SIPs, and even an AI Risk Profiler. Taking you there now...";
+      redirectPath = '/calculator';
+    } else if (queryText.includes('contact') || queryText.includes('support') || queryText.includes('help') || queryText.includes('where') || queryText.includes('location')) {
+      replyText = "You can reach us at our Kanchipuram headquarters or contact us online. I'll redirect you to our Support & Contact page.";
+      redirectPath = '/support';
+    } else if (queryText.includes('dashboard') || queryText.includes('claim') || queryText.includes('login') || queryText.includes('sign in')) {
+      replyText = "To view claims or manage policies, please head to your Customer Dashboard.";
+      redirectPath = '/dashboard';
+    } else if (queryText.includes('about') || queryText.includes('sk') || queryText.includes('prakash') || queryText.includes('director') || queryText.includes('company')) {
+      replyText = "SK Smart Investments is a premier insurance and financial planning firm managed by MD Prakash Gajendiran at Kanchipuram. Redirecting you to our About Us page...";
+      redirectPath = '/about';
     }
 
     setTimeout(() => {
@@ -81,9 +88,9 @@ export const ChatWidget = () => {
       };
       setMessages(prev => [...prev, botMsg]);
 
-      if (shouldRedirectAbout) {
+      if (redirectPath) {
         setTimeout(() => {
-          navigate('/about');
+          navigate(redirectPath);
           setIsOpen(false);
         }, 2200);
       }

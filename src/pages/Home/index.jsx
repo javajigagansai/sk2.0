@@ -369,19 +369,20 @@ export const Home = () => {
   ];
 
   return (
-    <div className="relative">
-      {/* Full-width Fixed Background Video Banner at the Top */}
-      <section className="relative w-full aspect-video sm:h-screen overflow-hidden">
-        <video 
-          className="fixed top-0 left-0 w-full aspect-video sm:h-screen object-cover -z-20 pointer-events-none" 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-        >
-          <source src="/hero_background.mp4" type="video/mp4" />
-        </video>
-      </section>
+    <div className="relative -mt-[80px]">
+      {/* Desktop Parallax Placeholder */}
+      <div className="hidden sm:block relative w-full h-screen" />
+
+      {/* Hero Video - In-flow on mobile (h-screen), Fixed on desktop (h-screen) */}
+      <video 
+        className="w-full h-screen object-cover sm:fixed sm:top-0 sm:left-0 sm:w-full sm:h-screen sm:-z-20 pointer-events-none" 
+        autoPlay 
+        loop 
+        muted 
+        playsInline
+      >
+        <source src="/hero_background.mp4" type="video/mp4" />
+      </video>
 
       {/* Counters Stats Strip - Sits completely flush against the video placeholder */}
       <section className="w-full bg-[#0b0e14] py-12 relative z-20 shadow-2xl border-t border-[#0b0e14]">

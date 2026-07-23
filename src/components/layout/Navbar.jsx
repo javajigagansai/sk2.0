@@ -14,7 +14,10 @@ export const Navbar = () => {
   const { locale: currentLang, setLocale: setCurrentLang, t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showLangDropdown, setShowLangDropdown] = useState(false);
+  const dropdownRef = React.useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,13 +28,24 @@ export const Navbar = () => {
         setScrolled(false);
       }
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  const navigate = useNavigate();
 
-  const [showLangDropdown, setShowLangDropdown] = useState(false);
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowLangDropdown(false);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, []);
 
   const languages = [
     { code: 'en', name: 'English', label: 'EN' },
@@ -95,6 +109,7 @@ export const Navbar = () => {
             {/* Language Selector Dropdown */}
             <div 
               className="relative"
+              ref={dropdownRef}
               onMouseLeave={() => setShowLangDropdown(false)}
             >
               <button
