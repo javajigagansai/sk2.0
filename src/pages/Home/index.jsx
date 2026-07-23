@@ -369,7 +369,7 @@ export const Home = () => {
   ];
 
   return (
-    <div className="relative bg-[#0b0e14]">
+    <div className="relative bg-[#0b0e14] sm:bg-transparent -mt-[80px] sm:mt-0 pt-[80px] sm:pt-0">
       {/* Desktop Parallax Placeholder */}
       <div className="hidden sm:block relative w-full h-screen" />
 

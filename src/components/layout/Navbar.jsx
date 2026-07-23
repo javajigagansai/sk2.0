@@ -72,14 +72,14 @@ export const Navbar = () => {
   const showDarkNavbar = !isHome || scrolled;
 
   return (
-    <div className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 max-w-5xl mx-auto' : 'pt-2 sm:pt-4 px-2 sm:px-6 lg:px-8 max-w-7xl mx-auto'}`}>
+    <div className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 max-w-4xl mx-auto' : 'pt-2 sm:pt-4 px-2 sm:px-4 max-w-5xl mx-auto'}`}>
       <nav className={`transition-all duration-500 border backdrop-blur-xl shadow-lg ${scrolled ? 'rounded-full' : 'rounded-2xl'} ${
         showDarkNavbar 
           ? 'border-white/10 bg-black/40 text-white shadow-black/40' 
           : 'border-white/40 bg-white/60 text-black shadow-slate-200/50'
       }`}>
-        <div className="px-4 sm:px-6 lg:px-8">
-          <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-12' : 'h-16'}`}>
+        <div className="px-3 sm:px-4 lg:px-6">
+          <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-10' : 'h-14'}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <Logo showTagline={false} />
