@@ -332,7 +332,7 @@ Hi SK Smart Investments, please confirm my appointment slot. Thank you!`;
                 <label className="block text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider">
                   3. Preferred Time Slot <span className="text-rose-500">*</span>
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {timeSlots.map((slot) => {
                     const isSelected = formData.timeSlot === slot;
                     return (
@@ -519,8 +519,8 @@ Hi SK Smart Investments, please confirm my appointment slot. Thank you!`;
         </motion.div>
 
         {/* Corporate Address & Contact Info Footer */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-navy-900 to-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
-          <div className="flex items-start space-x-4">
+        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-navy-900 to-navy-950 text-white flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6 border border-white/10">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-4 text-center sm:text-left">
             <div className="w-12 h-12 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl shrink-0">
               <FaMapMarkerAlt />
             </div>
@@ -535,10 +535,10 @@ Hi SK Smart Investments, please confirm my appointment slot. Thank you!`;
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-center w-full lg:w-auto space-y-3 sm:space-y-0 sm:space-x-3 shrink-0">
             <a
               href="tel:+919840723956"
-              className="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-xs font-bold text-white transition-all"
+              className="w-full sm:w-auto text-center px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-xs font-bold text-white transition-all"
             >
               📞 Call Hotline
             </a>
@@ -546,9 +546,9 @@ Hi SK Smart Investments, please confirm my appointment slot. Thank you!`;
               href="https://wa.me/919840723956"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all shadow-lg"
+              className="w-full sm:w-auto justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all shadow-lg"
             >
-              <FaWhatsapp />
+              <FaWhatsapp className="text-sm" />
               <span>Direct WhatsApp</span>
             </a>
           </div>
@@ -587,14 +587,14 @@ Hi SK Smart Investments, please confirm my appointment slot. Thank you!`;
               <div className="p-6 space-y-4">
                 
                 {/* Reference ID Bar */}
-                <div className="p-3 bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 rounded-2xl flex items-center justify-between">
+                <div className="p-3 sm:p-4 bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-white/10 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                   <div>
                     <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Booking Reference ID</p>
                     <p className="text-sm font-extrabold text-gold-500 font-mono">{bookingConfirmed.id}</p>
                   </div>
                   <button
                     onClick={handleCopyRef}
-                    className="px-3 py-1.5 bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 rounded-lg text-xs font-semibold text-navy-950 dark:text-white flex items-center space-x-1.5 cursor-pointer transition-all"
+                    className="w-full sm:w-auto justify-center px-4 py-2 bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 rounded-xl text-xs font-semibold text-navy-950 dark:text-white flex items-center space-x-1.5 cursor-pointer transition-all"
                   >
                     <FaCopy className="text-xs" />
                     <span>{copiedRef ? 'Copied!' : 'Copy ID'}</span>

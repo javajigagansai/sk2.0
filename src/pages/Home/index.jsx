@@ -369,13 +369,13 @@ export const Home = () => {
   ];
 
   return (
-    <div className="relative -mt-[80px]">
+    <div className="relative bg-[#0b0e14]">
       {/* Desktop Parallax Placeholder */}
       <div className="hidden sm:block relative w-full h-screen" />
 
-      {/* Hero Video - In-flow on mobile (h-screen), Fixed on desktop (h-screen) */}
+      {/* Hero Video - In-flow on mobile (aspect-video), Fixed on desktop (h-screen) */}
       <video 
-        className="w-full h-screen object-cover sm:fixed sm:top-0 sm:left-0 sm:w-full sm:h-screen sm:-z-20 pointer-events-none" 
+        className="w-full aspect-video object-contain sm:object-cover sm:fixed sm:top-0 sm:left-0 sm:w-full sm:h-screen sm:-z-20 pointer-events-none" 
         autoPlay 
         loop 
         muted 
