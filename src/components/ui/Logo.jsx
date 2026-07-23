@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const Logo = ({ variant = 'horizontal', showTagline = false, className = '' }) => {
+export const Logo = ({ variant = 'horizontal', showTagline = false, className = '', scrolled = false }) => {
   if (variant === 'vertical') {
     return (
       <div className={`flex flex-col items-center text-center ${className}`}>
@@ -22,7 +22,7 @@ export const Logo = ({ variant = 'horizontal', showTagline = false, className = 
     <div className={`flex flex-col items-start ${className}`}>
       <img
         src="/logo.png" 
-        className="h-11 sm:h-12 w-auto object-contain" 
+        className={`${scrolled ? 'h-8 sm:h-9' : 'h-11 sm:h-12'} w-auto object-contain transition-all duration-300`} 
         alt="SK Smart Investments" 
       />
       {showTagline && (

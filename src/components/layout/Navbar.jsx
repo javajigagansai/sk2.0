@@ -81,8 +81,8 @@ export const Navbar = () => {
         <div className="px-3 sm:px-4 lg:px-6">
           <div className={`flex items-center justify-between md:justify-center md:space-x-12 transition-all duration-500 ${scrolled ? 'h-12' : 'h-16'}`}>
           {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <Logo showTagline={false} />
+          <Link to="/" className="flex items-center shrink-0">
+            <Logo showTagline={false} scrolled={scrolled} />
           </Link>
 
           {/* Desktop Nav Links */}
