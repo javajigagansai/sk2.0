@@ -103,14 +103,7 @@ export const Auth = () => {
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50 dark:bg-navy-955 text-slate-800 dark:text-slate-100 relative overflow-hidden">
       
-      {/* Floating Back to Home Button in bottom right */}
-      <Link 
-        to="/" 
-        className="absolute bottom-6 right-24 z-30 flex items-center space-x-2 px-4 py-2.5 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border border-slate-200/50 dark:border-white/5 rounded-2xl text-xs font-bold text-navy-950 dark:text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all transform active:scale-95 group cursor-pointer animate-fadeIn"
-      >
-        <FaArrowLeft className="text-[10px] group-hover:-translate-x-0.5 transition-transform text-gold-500" />
-        <span>Back to Home</span>
-      </Link>
+
       
       {/* Left Pane - Immersive Full-Screen Video Panel */}
       <div className="w-full md:w-[50%] lg:w-[55%] relative hidden md:flex flex-col justify-between p-12 text-white h-screen overflow-hidden shrink-0 border-r border-slate-200/50 dark:border-white/5">
@@ -130,17 +123,17 @@ export const Auth = () => {
         <div className="absolute inset-0 bg-navy-950/45 dark:bg-navy-950/60 z-10 backdrop-blur-[1px]" />
         
         {/* Top Branding Section */}
-        <div className="relative z-20 flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-full bg-white p-1 border border-white/20">
+        <div className="relative z-20 flex items-center space-x-5 p-4 bg-white/5 dark:bg-navy-900/15 backdrop-blur-lg rounded-3xl border border-white/15 w-fit shadow-xl">
+          <div className="w-24 h-24 rounded-full bg-white p-2.5 border border-white/20 shadow-lg">
             <img 
               src="/logo.png" 
               alt="SK Smart Investments Logo" 
-              className="w-full h-full object-contain rounded-full"
+              className="w-full h-full object-contain rounded-full animate-fadeIn"
             />
           </div>
-          <div>
-            <h2 className="text-xs font-black tracking-wider uppercase">SK Smart</h2>
-            <p className="text-[8px] uppercase tracking-widest font-extrabold text-gold-400">Investments</p>
+          <div className="space-y-1">
+            <h2 className="text-2xl font-black tracking-wider uppercase text-white drop-shadow-md">SK Smart</h2>
+            <p className="text-xs uppercase tracking-widest font-black text-gold-400">Investments</p>
           </div>
         </div>
 
@@ -150,9 +143,6 @@ export const Auth = () => {
             Secure wealth.<br />
             Protect generations.
           </h1>
-          <p className="text-xs text-slate-300 leading-relaxed font-medium">
-            Managed directly by CEO & Founder Prakash Gajendiran in Kanchipuram, delivering top-tier underwriting and actuarial comparison solutions across India.
-          </p>
         </div>
 
         {/* Bottom stats row */}
@@ -179,17 +169,17 @@ export const Auth = () => {
         <div className="absolute top-0 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl pointer-events-none md:hidden" />
         
         {/* Mobile Header */}
-        <div className="flex items-center space-x-3 mb-6 md:hidden">
-          <div className="w-10 h-10 rounded-full bg-white p-1 border border-slate-200 dark:border-white/10 shadow">
+        <div className="flex items-center space-x-4 mb-6 md:hidden">
+          <div className="w-16 h-16 rounded-full bg-white p-1.5 border border-slate-200 dark:border-white/10 shadow-md">
             <img 
-              src="/logo.jpg" 
+              src="/logo.png" 
               alt="SK Smart Investments Logo" 
-              className="w-full h-full object-contain rounded-full"
+              className="w-full h-full object-contain rounded-full animate-fadeIn"
             />
           </div>
-          <div className="text-left">
-            <h2 className="text-xs font-black tracking-wider uppercase text-navy-955 dark:text-white">SK Smart</h2>
-            <p className="text-[8px] uppercase tracking-widest font-extrabold text-gold-500">Investments</p>
+          <div className="text-left space-y-0.5">
+            <h2 className="text-lg font-black tracking-wider uppercase text-navy-955 dark:text-white">SK Smart</h2>
+            <p className="text-[10px] uppercase tracking-widest font-black text-gold-500">Investments</p>
           </div>
         </div>
 
@@ -197,10 +187,19 @@ export const Auth = () => {
         <div className="w-full max-w-md space-y-6">
           {!isForgot && (
             <div className="text-center md:text-left space-y-1">
-              <h2 className="text-xl sm:text-2xl font-black text-navy-950 dark:text-white">
-                {!isRegister ? 'Welcome Back' : 'Create Account'}
-              </h2>
-              <p className="text-xs text-slate-400 font-medium">
+              <div className="flex items-center justify-center md:justify-start space-x-3.5">
+                <Link 
+                  to="/" 
+                  className="p-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-navy-900 dark:hover:bg-navy-800/80 rounded-full text-slate-600 dark:text-slate-300 hover:text-gold-500 dark:hover:text-gold-400 border border-slate-200/60 dark:border-white/5 transition-all shadow-sm hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer"
+                  title="Back to Home"
+                >
+                  <FaArrowLeft className="text-xs" />
+                </Link>
+                <h2 className="text-xl sm:text-2xl font-black text-navy-950 dark:text-white">
+                  {!isRegister ? 'Welcome' : 'Create Account'}
+                </h2>
+              </div>
+              <p className="text-xs text-slate-400 font-medium pl-1">
                 {!isRegister 
                   ? 'Enter credentials to manage your policies and investment portfolios.' 
                   : 'Sign up to secure tailored coverage plans.'}
@@ -220,7 +219,7 @@ export const Auth = () => {
                     : 'text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300'
                 }`}
               >
-                Sign In
+                Login
               </button>
               <button
                 type="button"
@@ -303,7 +302,7 @@ export const Auth = () => {
                       onClick={() => { setIsForgot(false); setErrorMsg(''); }}
                       className="py-2.5 rounded-2xl font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-navy-900 transition-colors cursor-pointer text-xs"
                     >
-                      Back to Sign In
+                      Back to Login
                     </button>
                   </div>
                 </form>

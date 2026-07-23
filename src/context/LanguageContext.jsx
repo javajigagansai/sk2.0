@@ -117,7 +117,7 @@ const translations = {
     // Auth Page
     auth_title: "Operations Management Portal",
     auth_subtitle: "Log in to access your administrative panels, customer portfolios, policy logs, and live underwriting systems.",
-    sign_in: "Sign In",
+    sign_in: "Login",
     signing_in: "Signing in...",
     invalid_credentials: "Invalid credentials. Please try again."
   },
