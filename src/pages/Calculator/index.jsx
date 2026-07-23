@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from '../../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/Button';
 import { saveCalculation } from '../../services/api';
 import { Modal } from '../../components/ui/Modal';
@@ -8,6 +9,7 @@ import { FaCalculator, FaShieldAlt, FaCalendarAlt, FaUserCheck, FaCar, FaHome, F
 
 export const Calculator = () => {
   const { t } = useTranslation();
+  const { user, isAuthenticated } = useAuth();
   const [category, setCategory] = useState('health');
   const [premium, setPremium] = useState(0);
   const [showBuyModal, setShowBuyModal] = useState(false);
@@ -128,7 +130,10 @@ export const Calculator = () => {
       base += (age * 0.5);
       base += (termYears * 0.3);
       if (smoker) base *= 1.5;
-      if (annualIncome > 100000) base *= 0.9; // income tier discount
+      
+      // Dynamic income modifier
+      const incomeFactor = Math.max(0.5, Math.min(1.5, 100000 / (annualIncome || 1)));
+      base *= incomeFactor;
     }
     else if (category === 'motor') {
       base = (vehicleValue * 0.015); // 1.5% annual
@@ -171,6 +176,16 @@ export const Calculator = () => {
     }
   }, [category, sipMonthly, sipReturnRate, sipYears]);
 
+  const handleSipInvest = () => {
+    if (isAuthenticated && user) {
+      const message = `Hi SK Smart Investments, I want to invest in Mutual Funds (SIP).\n\nMy Details:\nName: ${user.name || user.email || 'N/A'}\nEmail: ${user.email || 'N/A'}\nPhone: ${user.phone || 'N/A'}\n\nSIP Details:\nMonthly Investment: ₹${sipMonthly.toLocaleString()}\nExpected Return: ${sipReturnRate}%\nTime Period: ${sipYears} Years\nEstimated Wealth: ₹${sipResults.total.toLocaleString()}`;
+      const whatsappUrl = `https://wa.me/919840723956?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    } else {
+      setShowBuyModal(true);
+    }
+  };
+
   const handlePurchaseMock = async (e) => {
     e.preventDefault();
     const record = {
@@ -210,12 +225,9 @@ export const Calculator = () => {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-outfit">
       {/* Title */}
       <div className="text-center mb-12">
-        <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-500 bg-gold-500/10 rounded-full">
-          {t('calc_badge')}
-        </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-navy-950 dark:text-white mt-2">
           {t('calc_title')}
         </h1>
@@ -236,9 +248,9 @@ export const Calculator = () => {
                 <button
                   key={cat.id}
                   onClick={() => setCategory(cat.id)}
-                  className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-xl text-xs font-semibold transition-all duration-300 cursor-pointer ${category === cat.id
-                      ? 'bg-navy-950 text-white dark:bg-gold-400 dark:text-navy-950 shadow-md font-bold'
-                      : 'hover:bg-slate-300/40 dark:hover:bg-white/5 text-slate-500 dark:text-slate-400'
+                  className={`relative flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-xl text-xs font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg active:scale-95 cursor-pointer overflow-hidden group ${category === cat.id
+                      ? 'bg-navy-950 text-white dark:bg-gold-400 dark:text-navy-950 shadow-md font-bold scale-[1.03] border-b-2 border-orange-500'
+                      : 'bg-transparent text-slate-500 dark:text-slate-400 hover:bg-orange-50 dark:hover:bg-orange-500/10 hover:text-orange-600 dark:hover:text-orange-400 hover:shadow-[0_0_15px_rgba(249,115,22,0.3)] border-b-2 border-transparent hover:border-orange-500/50'
                     }`}
                 >
                   <Icon className="text-base" />
@@ -678,39 +690,100 @@ export const Calculator = () => {
 
         {/* Right Output Panel */}
         <div>
-          {category === 'sip' ? (
+          {category === 'ai' ? (
+            <div className="glass-panel dark:glass-panel-gold rounded-3xl p-6 border border-gold-400/20 sticky top-24 text-center overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
+              <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">AI Recommended Allocation</h3>
+              
+              {(() => {
+                const ai = getAiRecommendation();
+                return (
+                  <div className="space-y-4 my-6">
+                    <div className="relative w-full rounded-xl bg-gradient-to-r from-rose-500/10 to-transparent border border-rose-500/20 p-4 text-left shadow-sm">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-xs font-bold text-rose-500 flex items-center"><FaHeartbeat className="mr-2"/> Health Cover</span>
+                        <span className="text-sm font-extrabold text-navy-950 dark:text-white">₹{ai.healthVal.toLocaleString()}</span>
+                      </div>
+                      <div className="w-full bg-slate-200 dark:bg-navy-900 rounded-full h-1.5"><div className="bg-rose-500 h-1.5 rounded-full" style={{width: `${ai.health}%`}}></div></div>
+                    </div>
+
+                    <div className="relative w-full rounded-xl bg-gradient-to-r from-indigo-500/10 to-transparent border border-indigo-500/20 p-4 text-left shadow-sm">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-xs font-bold text-indigo-500 flex items-center"><FaShieldAlt className="mr-2"/> Life Cover</span>
+                        <span className="text-sm font-extrabold text-navy-950 dark:text-white">₹{ai.lifeVal.toLocaleString()}</span>
+                      </div>
+                      <div className="w-full bg-slate-200 dark:bg-navy-900 rounded-full h-1.5"><div className="bg-indigo-500 h-1.5 rounded-full" style={{width: `${ai.life}%`}}></div></div>
+                    </div>
+
+                    <div className="relative w-full rounded-xl bg-gradient-to-r from-blue-500/10 to-transparent border border-blue-500/20 p-4 text-left shadow-sm">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-xs font-bold text-blue-500 flex items-center"><FaCar className="mr-2"/> Motor/Assets</span>
+                        <span className="text-sm font-extrabold text-navy-950 dark:text-white">₹{ai.motorVal.toLocaleString()}</span>
+                      </div>
+                      <div className="w-full bg-slate-200 dark:bg-navy-900 rounded-full h-1.5"><div className="bg-blue-500 h-1.5 rounded-full" style={{width: `${ai.motor}%`}}></div></div>
+                    </div>
+
+                    <div className="relative w-full rounded-xl bg-gradient-to-r from-gold-500/10 to-transparent border border-gold-500/20 p-4 text-left shadow-sm">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-xs font-bold text-gold-500 flex items-center"><FaDollarSign className="mr-2"/> Wealth/SIP</span>
+                        <span className="text-sm font-extrabold text-navy-950 dark:text-white">₹{ai.investmentVal.toLocaleString()}</span>
+                      </div>
+                      <div className="w-full bg-slate-200 dark:bg-navy-900 rounded-full h-1.5"><div className="bg-gold-500 h-1.5 rounded-full" style={{width: `${ai.investment}%`}}></div></div>
+                    </div>
+                  </div>
+                );
+              })()}
+              
+              <Button variant="gold" className="w-full py-3 mt-4" icon={FaUserCheck} onClick={() => setShowBuyModal(true)}>
+                Apply AI Strategy
+              </Button>
+            </div>
+          ) : category === 'sip' ? (
             <div className="glass-panel dark:glass-panel-gold rounded-3xl p-6 border border-gold-400/20 sticky top-24 text-center overflow-hidden">
               {/* Glossy Overlay */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-gold-400/10 rounded-full blur-3xl pointer-events-none" />
 
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Total Wealth Created</h3>
+              <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Total Wealth Created</h3>
 
-              <div className="my-6 relative inline-block">
-                {/* Gold glowing circle */}
-                <div className="w-42 h-42 rounded-full border-4 border-slate-100 dark:border-navy-900 flex flex-col items-center justify-center shadow-lg relative bg-navy-950/20 dark:bg-navy-900/35">
-                  <div className="text-center p-2">
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Est. Future Value</p>
-                    <p className="text-xl font-extrabold text-gold-500 tracking-tight mt-1">₹{sipResults.total.toLocaleString()}</p>
-                    <span className="text-[9px] text-slate-400 uppercase font-semibold">At End of {sipYears} Yrs</span>
+              <div className="my-6 relative w-full rounded-2xl bg-gradient-to-br from-slate-100 to-white dark:from-navy-900 dark:to-navy-950 border border-slate-200/60 dark:border-white/5 p-6 shadow-md overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold-400/5 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-1000"></div>
+                <div className="flex flex-col items-center justify-center">
+                  <span className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider mb-2">Est. Future Value</span>
+                  <div className="flex items-center text-navy-950 dark:text-white font-extrabold leading-none justify-center">
+                    <span className="text-4xl font-outfit text-gold-500 mr-2">₹</span>
+                    <span className="text-4xl font-outfit tracking-tight">{sipResults.total.toLocaleString()}</span>
                   </div>
+                  <span className="text-[9px] text-slate-400 uppercase font-semibold mt-3 bg-slate-100 dark:bg-navy-900/50 px-3 py-1 rounded-full">At End of {sipYears} Yrs</span>
+                </div>
+              </div>
+
+              {/* Progress Bar Visualization */}
+              <div className="my-6 space-y-2">
+                <div className="w-full h-3 bg-slate-200 dark:bg-navy-900 rounded-full overflow-hidden flex">
+                  <div className="h-full bg-slate-400/50" style={{ width: `${(sipResults.invested / sipResults.total) * 100}%` }}></div>
+                  <div className="h-full bg-emerald-500" style={{ width: `${(sipResults.gain / sipResults.total) * 100}%` }}></div>
+                </div>
+                <div className="flex justify-between text-[9px] font-bold uppercase tracking-wider">
+                  <span className="text-slate-500">Invested: {((sipResults.invested / sipResults.total) * 100).toFixed(0)}%</span>
+                  <span className="text-emerald-500">Gains: {((sipResults.gain / sipResults.total) * 100).toFixed(0)}%</span>
                 </div>
               </div>
 
               <div className="space-y-4 mb-6 text-left">
                 <div className="flex justify-between items-center text-xs py-2 border-b border-slate-200/50 dark:border-white/5">
-                  <span className="text-slate-400">Total Invested Amount</span>
+                  <span className="text-slate-400 flex items-center"><div className="w-2 h-2 rounded-full bg-slate-400 mr-2"></div> Total Invested Amount</span>
                   <span className="font-semibold text-navy-950 dark:text-white">₹{sipResults.invested.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs py-2 border-b border-slate-200/50 dark:border-white/5">
-                  <span className="text-slate-400">Estimated Wealth Gain</span>
+                  <span className="text-slate-400 flex items-center"><div className="w-2 h-2 rounded-full bg-emerald-500 mr-2"></div> Estimated Wealth Gain</span>
                   <span className="font-semibold text-emerald-500">₹{sipResults.gain.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs py-2 border-b border-slate-200/50 dark:border-white/5">
-                  <span className="text-slate-400">Expected ROI (p.a.)</span>
+                  <span className="text-slate-400 flex items-center"><FaAward className="text-gold-500 mr-2" /> Expected ROI (p.a.)</span>
                   <span className="font-semibold text-gold-500">{sipReturnRate}%</span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-normal text-center">
-                  *Compound interest estimates calculated monthly assuming constant rate parameters. Actual mutual fund returns may vary.
+                <p className="text-[11px] text-slate-400 leading-normal text-center mt-4">
+                  *Compound interest estimates calculated monthly.
                 </p>
               </div>
 
@@ -718,7 +791,7 @@ export const Calculator = () => {
                 variant="gold"
                 className="w-full py-3"
                 icon={FaShieldAlt}
-                onClick={() => setShowBuyModal(true)}
+                onClick={handleSipInvest}
               >
                 Invest in Mutual Funds Now
               </Button>
@@ -730,27 +803,14 @@ export const Calculator = () => {
 
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">{t('estimated_monthly_premium')}</h3>
 
-              <div className="my-8 relative inline-block">
-                {/* Gold glowing circle */}
-                <div className="w-40 h-40 rounded-full border-4 border-slate-100 dark:border-navy-900 flex flex-col items-center justify-center shadow-lg relative">
-                  {/* SVG circular track indicator */}
-                  <svg className="absolute inset-0 w-full h-full transform -rotate-90">
-                    <circle
-                      cx="80"
-                      cy="80"
-                      r="76"
-                      className="stroke-gold-400 fill-none"
-                      strokeWidth="4"
-                      strokeDasharray="478"
-                      strokeDashoffset={478 - (478 * Math.min(premium, 400)) / 400}
-                      style={{ transition: 'stroke-dashoffset 0.5s ease-out' }}
-                    />
-                  </svg>
-                  <div className="flex items-start text-navy-950 dark:text-white font-bold leading-none">
-                    <span className="text-xl mt-1">₹</span>
-                    <span className="text-5xl font-extrabold tracking-tight">{premium}</span>
+              <div className="my-6 relative w-full rounded-2xl bg-gradient-to-br from-slate-100 to-white dark:from-navy-900 dark:to-navy-950 border border-slate-200/60 dark:border-white/5 p-6 shadow-md overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold-400/5 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-1000"></div>
+                <div className="flex flex-col items-center justify-center">
+                  <span className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider mb-3">Total Monthly Premium</span>
+                  <div className="flex items-center text-navy-950 dark:text-white font-extrabold leading-none justify-center">
+                    <span className="text-5xl font-outfit text-gold-500 mr-2">₹</span>
+                    <span className="text-5xl font-outfit tracking-tight">{premium}</span>
                   </div>
-                  <span className="text-[10px] text-slate-400 mt-1 uppercase font-semibold">INR / Month</span>
                 </div>
               </div>
 

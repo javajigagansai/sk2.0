@@ -8,7 +8,7 @@ const translations = {
     home: "Home",
     about: "About Us",
     plans: "Plans",
-    calc: "Premium Calculator",
+    calc: "Calculator",
     contact: "Contact",
     book_appointment: "Book Appointment",
     login: "Login",
@@ -30,7 +30,6 @@ const translations = {
     avg_rating: "Average Rating",
 
     // What is Insurance
-    fl_101: "Financial Literacy 101",
     what_is_ins_title: "Understanding Insurance & Investments",
     what_is_ins_desc: "Insurance is a critical contract designed to shield individuals from severe financial losses. Discover how it works.",
     card_1_title: "What is Insurance?",
@@ -126,7 +125,7 @@ const translations = {
     home: "முகப்பு",
     about: "எங்களைப் பற்றி",
     plans: "திட்டங்கள்",
-    calc: "பிரீமியம் கால்குலேட்டர்",
+    calc: "கால்குலேட்டர்",
     contact: "தொடர்பு",
     book_appointment: "அப்பாயிண்ட்மெண்ட் முன்பதிவு",
     login: "உள்நுழை",
@@ -148,7 +147,6 @@ const translations = {
     avg_rating: "சராசரி மதிப்பீடு",
 
     // What is Insurance
-    fl_101: "நிதி அறிவு 101",
     what_is_ins_title: "காப்பீடு மற்றும் முதலீடுகளைப் புரிந்துகொள்வது",
     what_is_ins_desc: "காப்பீடு என்பது கடுமையான நிதி இழப்புகளில் இருந்து தனிநபர்களைப் பாதுகாக்கும் ஒரு முக்கியமான ஒப்பந்தமாகும்.",
     card_1_title: "காப்பீடு என்றால் என்ன?",
@@ -244,7 +242,7 @@ const translations = {
     home: "హోమ్",
     about: "మా గురించి",
     plans: "ప్లాన్స్",
-    calc: "ప్రీమియం కాలిక్యులేటర్",
+    calc: "కాలిక్యులేటర్",
     contact: "సంప్రదించండి",
     book_appointment: "అపాయింట్‌మెంట్ బుక్ చేయండి",
     login: "లాగిన్",
@@ -266,7 +264,6 @@ const translations = {
     avg_rating: "సగటు రేటింగ్",
 
     // What is Insurance
-    fl_101: "ఆర్థిక అక్షరాస్యత 101",
     what_is_ins_title: "ఇన్సూరెన్స్ & ఇన్వెస్ట్‌మెంట్స్ అవగాహన",
     what_is_ins_desc: "ఇన్సూరెన్స్ అనేది తీవ్రమైన ఆర్థిక నష్టాల నుండి రక్షించడానికి రూపొందించబడిన ఒక ముఖ్యమైన ఒప్పందం.",
     card_1_title: "ఇన్సూరెన్స్ అంటే ఏమిటి?",
@@ -362,7 +359,7 @@ const translations = {
     home: "ഹോം",
     about: "ഞങ്ങളെക്കുറിച്ച്",
     plans: "പദ്ധതികൾ",
-    calc: "പ്രീമിയം കാൽക്കുലേറ്റർ",
+    calc: "കാൽക്കുലേറ്റർ",
     contact: "ബന്ധപ്പെടുക",
     book_appointment: "അപ്പോയിന്റ്മെന്റ് ബുക്ക് ചെയ്യുക",
     login: "ലോഗിൻ",
@@ -384,7 +381,6 @@ const translations = {
     avg_rating: "ശരാശരി റേറ്റിംഗ്",
 
     // What is Insurance
-    fl_101: "സാമ്പത്തിക സാക്ഷരത 101",
     what_is_ins_title: "ഇൻഷുറൻസും നിക്ഷേപങ്ങളും മനസ്സിലാക്കുക",
     what_is_ins_desc: "ഗുരുതരമായ സാമ്പത്തിക നഷ്ടങ്ങളിൽ നിന്ന് വ്യക്തികളെ സംരക്ഷിക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്തിട്ടുള്ള ഒരു സുപ്രധാന കരാറാണ് ഇൻഷുറൻസ്.",
     card_1_title: "എന്താണ് ഇൻഷുറൻസ്?",
@@ -480,7 +476,7 @@ const translations = {
     home: "मुख्य पृष्ठ",
     about: "हमारे बारे में",
     plans: "योजनाएं",
-    calc: "प्रीमियम कैलकुलेटर",
+    calc: "कैलकुलेटर",
     contact: "संपर्क करें",
     book_appointment: "अपॉइंटमेंट बुक करें",
     login: "लॉगिन",
@@ -502,7 +498,6 @@ const translations = {
     avg_rating: "औसत रेटिंग",
 
     // What is Insurance
-    fl_101: "वित्तीय साक्षरता 101",
     what_is_ins_title: "बीमा और निवेश को समझना",
     what_is_ins_desc: "बीमा गंभीर वित्तीय नुकसान से बचाने के लिए बनाया गया एक महत्वपूर्ण अनुबंध है।",
     card_1_title: "बीमा क्या है?",

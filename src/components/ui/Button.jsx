@@ -14,7 +14,7 @@ export const Button = ({
 }) => {
   const { isDark } = useTheme();
 
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-300 ease-out focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.03] hover:-translate-y-0.5 active:scale-95 active:translate-y-0';
+  const baseStyles = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 ease-out focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.06] hover:-translate-y-1 active:scale-95 active:translate-y-0 shadow-md hover:shadow-lg active:shadow-sm';
   
   const sizeStyles = {
     sm: 'px-3 py-1.5 text-xs',

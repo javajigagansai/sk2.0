@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AnimatedCounter } from '../Home';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from '../../context/LanguageContext';
 import { FaAward, FaCalendarAlt, FaShieldAlt, FaUsers, FaChartLine, FaRegClock, FaTimes, FaSearchPlus, FaHeartbeat, FaHome, FaLinkedin, FaInstagram, FaTrophy } from 'react-icons/fa';
@@ -62,9 +63,7 @@ export const About = () => {
       
       {/* Hero Section */}
       <div className="text-center space-y-4">
-        <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-500 bg-gold-500/10 rounded-full">
-          {t('about_firm')}
-        </span>
+        {/* Removed about_firm pill as requested */}
         <h1 className="text-3xl sm:text-4xl font-extrabold text-navy-950 dark:text-white mt-2">
           {t('about_hero_title')}
         </h1>
@@ -110,7 +109,9 @@ export const About = () => {
                   <Icon className="text-xl" />
                 </div>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-navy-950 dark:text-white">{st.value}</h3>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-navy-950 dark:text-white">
+                    <AnimatedCounter value={st.value} />
+                  </h3>
                   <p className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider mt-1">{st.label}</p>
                 </div>
               </div>
@@ -166,9 +167,7 @@ export const About = () => {
       {/* Core Values Section */}
       <div className="space-y-8 text-center pt-8 border-t border-slate-200/50 dark:border-white/5">
         <div className="space-y-2">
-          <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-500 bg-gold-500/10 rounded-full">
-            Our Foundation
-          </span>
+          {/* Removed Our Foundation text as requested */}
           <h2 className="text-2xl font-bold text-navy-950 dark:text-white">
             Our Core Principles
           </h2>
@@ -200,9 +199,6 @@ export const About = () => {
       {/* Corporate Timeline Section */}
       <div className="space-y-8 text-center pt-8 border-t border-slate-200/50 dark:border-white/5">
         <div className="space-y-2">
-          <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-500 bg-gold-500/10 rounded-full">
-            Our Journey
-          </span>
           <h2 className="text-2xl font-bold text-navy-950 dark:text-white">
             Historical Milestones
           </h2>
@@ -237,10 +233,7 @@ export const About = () => {
       <section className="py-16 bg-gradient-to-b from-transparent via-slate-100/70 dark:via-navy-900/50 to-transparent border-y border-slate-200/50 dark:border-white/5 relative text-center space-y-10 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto px-4 space-y-3">
-          <span className="inline-flex items-center space-x-1.5 text-[10px] font-extrabold uppercase tracking-widest text-gold-500 bg-gold-500/10 border border-gold-500/20 px-4 py-1.5 rounded-full">
-            <FaTrophy className="text-gold-500 text-xs" />
-            <span>OUR HONORS & RECOGNITIONS</span>
-          </span>
+          {/* Removed HONORS pill as requested */}
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-950 dark:text-white tracking-tight">
             {t('award_winning_service')}
           </h2>
@@ -305,9 +298,7 @@ export const About = () => {
       {/* Executive Leadership Section */}
       <div className="space-y-8 text-center pt-8 border-t border-slate-200/50 dark:border-white/5">
         <div className="space-y-2">
-          <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-500 bg-gold-500/10 rounded-full">
-            Our Leadership
-          </span>
+          {/* Removed Leadership pill as requested */}
           <h2 className="text-2xl font-bold text-navy-950 dark:text-white">
             Executive Leadership
           </h2>
@@ -474,9 +465,6 @@ export const About = () => {
       {/* Social Media Channels Section */}
       <div className="space-y-8 text-center pt-8 border-t border-slate-200/50 dark:border-white/5">
         <div className="space-y-2">
-          <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-500 bg-gold-500/10 rounded-full">
-            Connect With Us
-          </span>
           <h2 className="text-2xl font-bold text-navy-950 dark:text-white">
             Follow Our Social Channels
           </h2>
@@ -564,45 +552,45 @@ export const About = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
           {/* Card 1: What is Insurance */}
-          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div className="h-10 w-10 bg-rose-500/10 text-rose-500 rounded-xl flex items-center justify-center text-lg">
+          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-[0_15px_35px_rgba(249,115,22,0.15)] group hover:bg-[#0b0e14] dark:hover:bg-[#0b0e14] hover:border-orange-500/30 cursor-pointer">
+            <div className="h-10 w-10 bg-rose-500/10 text-rose-500 rounded-xl flex items-center justify-center text-lg group-hover:bg-rose-500/20 transition-colors duration-300">
               <FaShieldAlt />
             </div>
-            <h3 className="text-sm font-bold text-navy-950 dark:text-white">{t('card_1_title')}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-sm font-bold text-navy-950 dark:text-white group-hover:text-white transition-colors duration-300">{t('card_1_title')}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
               {t('card_1_desc')}
             </p>
           </div>
 
           {/* Card 2: Health Cover */}
-          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div className="h-10 w-10 bg-indigo-500/10 text-indigo-500 rounded-xl flex items-center justify-center text-lg">
+          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-[0_15px_35px_rgba(249,115,22,0.15)] group hover:bg-[#0b0e14] dark:hover:bg-[#0b0e14] hover:border-orange-500/30 cursor-pointer">
+            <div className="h-10 w-10 bg-indigo-500/10 text-indigo-500 rounded-xl flex items-center justify-center text-lg group-hover:bg-indigo-500/20 transition-colors duration-300">
               <FaHeartbeat />
             </div>
-            <h3 className="text-sm font-bold text-navy-950 dark:text-white">{t('card_2_title')}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-sm font-bold text-navy-950 dark:text-white group-hover:text-white transition-colors duration-300">{t('card_2_title')}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
               {t('card_2_desc')}
             </p>
           </div>
 
           {/* Card 3: Life Insurance */}
-          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div className="h-10 w-10 bg-blue-500/10 text-blue-500 rounded-xl flex items-center justify-center text-lg">
+          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-[0_15px_35px_rgba(249,115,22,0.15)] group hover:bg-[#0b0e14] dark:hover:bg-[#0b0e14] hover:border-orange-500/30 cursor-pointer">
+            <div className="h-10 w-10 bg-blue-500/10 text-blue-500 rounded-xl flex items-center justify-center text-lg group-hover:bg-blue-500/20 transition-colors duration-300">
               <FaAward />
             </div>
-            <h3 className="text-sm font-bold text-navy-950 dark:text-white">{t('card_3_title')}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-sm font-bold text-navy-950 dark:text-white group-hover:text-white transition-colors duration-300">{t('card_3_title')}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
               {t('card_3_desc')}
             </p>
           </div>
 
           {/* Card 4: Motor & General */}
-          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div className="h-10 w-10 bg-emerald-500/10 text-emerald-500 rounded-xl flex items-center justify-center text-lg">
+          <div className="p-5 bg-white dark:bg-navy-900/40 rounded-2xl border border-slate-100 dark:border-white/5 space-y-3 hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-[0_15px_35px_rgba(249,115,22,0.15)] group hover:bg-[#0b0e14] dark:hover:bg-[#0b0e14] hover:border-orange-500/30 cursor-pointer">
+            <div className="h-10 w-10 bg-emerald-500/10 text-emerald-500 rounded-xl flex items-center justify-center text-lg group-hover:bg-emerald-500/20 transition-colors duration-300">
               <FaHome />
             </div>
-            <h3 className="text-sm font-bold text-navy-950 dark:text-white">{t('card_4_title')}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <h3 className="text-sm font-bold text-navy-950 dark:text-white group-hover:text-white transition-colors duration-300">{t('card_4_title')}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-300 transition-colors duration-300">
               {t('card_4_desc')}
             </p>
           </div>

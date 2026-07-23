@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from '../../context/LanguageContext';
 import { Button } from '../../components/ui/Button';
 import { FaClock, FaEnvelope, FaMapMarkerAlt, FaCheckCircle, FaWhatsapp, FaInstagram, FaCalendarAlt, FaChevronDown, FaChevronUp } from 'react-icons/fa';
@@ -256,21 +257,36 @@ export const Support = () => {
             {faqs.map((faq, idx) => (
               <div 
                 key={faq.id || idx} 
-                className="glass-panel dark:glass-panel-gold rounded-2xl border border-slate-200/40 dark:border-white/5 overflow-hidden transition-all duration-300"
+                className={`glass-panel dark:glass-panel-gold rounded-2xl border ${openFaq === idx ? 'border-gold-500/40 shadow-[0_4px_20px_rgba(216,75,0,0.1)]' : 'border-slate-200/40 dark:border-white/5 hover:border-gold-500/20'} overflow-hidden transition-all duration-300`}
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-5 py-4 flex items-center justify-between text-navy-950 dark:text-white font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-navy-900/40 transition-colors cursor-pointer text-left"
+                  className={`w-full px-5 py-4 flex items-center justify-between font-semibold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-navy-900/40 transition-colors cursor-pointer text-left ${openFaq === idx ? 'text-gold-500 bg-slate-50/80 dark:bg-navy-900/30' : 'text-navy-950 dark:text-white'}`}
                 >
                   <span>{faq.question}</span>
-                  {openFaq === idx ? <FaChevronUp className="text-gold-500 shrink-0 ml-4" /> : <FaChevronDown className="text-slate-400 shrink-0 ml-4" />}
+                  <motion.div
+                    animate={{ rotate: openFaq === idx ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <FaChevronDown className={openFaq === idx ? "text-gold-500 shrink-0 ml-4" : "text-slate-400 shrink-0 ml-4"} />
+                  </motion.div>
                 </button>
 
-                {openFaq === idx && (
-                  <div className="px-5 pb-4 pt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-navy-950/20 whitespace-pre-line">
-                    {faq.answer}
-                  </div>
-                )}
+                <AnimatePresence>
+                  {openFaq === idx && (
+                    <motion.div 
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 pb-4 pt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-navy-950/20 whitespace-pre-line">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ))}
           </div>

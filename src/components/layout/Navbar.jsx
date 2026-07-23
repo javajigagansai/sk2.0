@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -13,7 +13,22 @@ export const Navbar = () => {
   const { user, logout, isAuthenticated, login } = useAuth();
   const { locale: currentLang, setLocale: setCurrentLang, t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowLangDropdown(false);
+      if (window.scrollY > 80) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
   const navigate = useNavigate();
 
   const [showLangDropdown, setShowLangDropdown] = useState(false);
@@ -39,27 +54,35 @@ export const Navbar = () => {
   };
 
   const isActive = (path) => location.pathname === path;
+  const isHome = location.pathname === '/';
+  const showDarkNavbar = !isHome || scrolled;
 
   return (
-    <div className="sticky top-4 z-40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <nav className="transition-all duration-300 border border-slate-200/40 dark:border-white/5 backdrop-blur-md bg-white/70 dark:bg-navy-950/65 rounded-2xl shadow-lg">
+    <div className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 max-w-5xl mx-auto' : 'pt-2 sm:pt-4 px-2 sm:px-6 lg:px-8 max-w-7xl mx-auto'}`}>
+      <nav className={`transition-all duration-500 border backdrop-blur-xl shadow-lg ${scrolled ? 'rounded-full' : 'rounded-2xl'} ${
+        showDarkNavbar 
+          ? 'border-white/10 bg-black/40 text-white shadow-black/40' 
+          : 'border-white/40 bg-white/60 text-black shadow-slate-200/50'
+      }`}>
         <div className="px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14">
+          <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-12' : 'h-16'}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <Logo showTagline={false} />
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center space-x-12 px-6">
+          <div className="hidden md:flex items-center space-x-6 px-6">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-navy-600 dark:hover:text-gold-300 glow-nav-item ${
+                className={`text-sm font-bold transition-all duration-300 hover:text-gold-500 hover:scale-105 active:scale-95 transform glow-nav-item ${
                   isActive(link.path)
-                    ? 'text-navy-700 dark:text-gold-400 font-semibold active'
-                    : 'text-slate-500 dark:text-slate-300'
+                    ? 'text-gold-500 active'
+                    : showDarkNavbar 
+                      ? 'text-slate-100' 
+                      : 'text-black'
                 }`}
               >
                 {link.name}
@@ -70,10 +93,17 @@ export const Navbar = () => {
           {/* Actions */}
           <div className="hidden md:flex items-center space-x-4">
             {/* Language Selector Dropdown */}
-            <div className="relative">
+            <div 
+              className="relative"
+              onMouseLeave={() => setShowLangDropdown(false)}
+            >
               <button
                 onClick={() => setShowLangDropdown(!showLangDropdown)}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-slate-50 dark:bg-navy-900 border border-slate-200/50 dark:border-white/5 rounded-xl text-xs font-bold text-navy-950 dark:text-white hover:bg-slate-100 dark:hover:bg-navy-950/20 cursor-pointer"
+                className={`flex items-center space-x-1.5 px-3 py-1.5 border rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  showDarkNavbar 
+                    ? 'bg-zinc-900 border-zinc-800 text-white hover:bg-zinc-800' 
+                    : 'bg-slate-150 border-slate-200 text-black hover:bg-slate-200'
+                }`}
               >
                 <FaGlobe className="text-slate-400" />
                 <span>{languages.find(l => l.code === currentLang)?.label}</span>
@@ -120,13 +150,16 @@ export const Navbar = () => {
           <div className="md:hidden flex items-center space-x-2">
             <button
               onClick={() => setIsOpen(true)}
-              className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-900 text-slate-600 dark:text-slate-300 cursor-pointer"
+              className={`p-2 rounded-xl cursor-pointer transition-colors ${
+                showDarkNavbar 
+                  ? 'hover:bg-zinc-900 text-slate-100' 
+                  : 'hover:bg-slate-100 text-black'
+              }`}
             >
               <FaBars className="text-lg" />
             </button>
           </div>
         </div>
-      </div>
 
       {/* Mobile Navigation Drawer */}
       <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="SK Smart Investments" position="right" size="sm">
@@ -212,6 +245,7 @@ export const Navbar = () => {
           </div>
         </div>
       </Drawer>
+        </div>
       </nav>
     </div>
   );

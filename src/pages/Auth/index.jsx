@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from '../../context/LanguageContext';
 import { Button } from '../../components/ui/Button';
+import { AnimatedCounter } from '../Home';
 import { 
   FaKey, 
   FaEnvelope, 
@@ -148,22 +149,22 @@ export const Auth = () => {
         {/* Bottom stats row */}
         <div className="relative z-20 grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
           <div>
-            <p className="text-lg font-black text-gold-400">98.7%</p>
+            <p className="text-lg font-black text-gold-400"><AnimatedCounter value="98.7%" /></p>
             <p className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Claims Settled</p>
           </div>
           <div>
-            <p className="text-lg font-black text-gold-400">5k+</p>
+            <p className="text-lg font-black text-gold-400"><AnimatedCounter value="5k+" /></p>
             <p className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Families Covered</p>
           </div>
           <div>
-            <p className="text-lg font-black text-gold-400">₹150Cr+</p>
+            <p className="text-lg font-black text-gold-400"><AnimatedCounter value="₹150Cr+" /></p>
             <p className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">AUM Managed</p>
           </div>
         </div>
       </div>
 
       {/* Right Pane - Polished Form Container */}
-      <div className="w-full md:w-[50%] lg:w-[45%] flex flex-col justify-center items-center p-6 sm:p-12 md:p-16 h-screen overflow-y-auto bg-white dark:bg-navy-950 relative">
+      <div className="w-full md:w-[50%] lg:w-[45%] flex flex-col justify-center items-center p-6 sm:p-12 md:p-16 h-screen overflow-y-auto bg-slate-50 dark:bg-navy-950 relative">
         
         {/* Background decorative glow on mobile */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl pointer-events-none md:hidden" />

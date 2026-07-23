@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { AnimatedCounter } from '../Home';
 import { useTranslation } from '../../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/ui/Button';
 import { Filters } from '../../components/common/Filters';
 import { Modal } from '../../components/ui/Modal';
@@ -69,6 +72,7 @@ const CompanyLogo = ({ company }) => {
 
 export const Plans = () => {
   const { t } = useTranslation();
+  const { user, isAuthenticated } = useAuth();
   const location = useLocation();
   const [activeFilter, setActiveFilter] = useState('ALL');
   const [activeCompanyFilter, setActiveCompanyFilter] = useState('ALL');
@@ -79,6 +83,35 @@ export const Plans = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [visiblePlansCount, setVisiblePlansCount] = useState(6);
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisiblePlansCount(6);
+  }, [activeFilter, activeCompanyFilter, searchQuery]);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.08
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: 'spring',
+        stiffness: 100,
+        damping: 15
+      }
+    }
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -190,9 +223,15 @@ export const Plans = () => {
   });
 
   const handleApply = (plan) => {
-    setSelectedPlan(plan);
-    setWizardStep(1);
-    setShowApplyModal(true);
+    if (isAuthenticated && user) {
+      const message = `Hi SK Smart Investments, I am interested in applying for the ${plan.name} from ${plan.company}.\n\nMy Details:\nName: ${user.name || user.email || 'N/A'}\nEmail: ${user.email || 'N/A'}\nPhone: ${user.phone || 'N/A'}`;
+      const whatsappUrl = `https://wa.me/919840723956?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    } else {
+      setSelectedPlan(plan);
+      setWizardStep(1);
+      setShowApplyModal(true);
+    }
   };
 
   const handleWizardSubmit = (e) => {
@@ -213,12 +252,10 @@ export const Plans = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-outfit">
       {/* Title Header */}
       <div className="text-center mb-8">
-        <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#f97316] bg-[#f97316]/10 rounded-full border border-[#f97316]/20">
-          {t('tailored_offerings')}
-        </span>
+        {/* Removed Tailored Offerings pill as requested */}
         <h1 className="text-3xl sm:text-5xl font-extrabold text-navy-950 dark:text-white mt-3 tracking-tight">
           Corporate & Personal Insurance Packages
         </h1>
@@ -262,7 +299,7 @@ export const Plans = () => {
       <div className="mb-10 text-center space-y-2.5">
         <div className="flex items-center justify-center space-x-2 text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
           <FaBriefcase className="text-[#f97316] text-xs" />
-          <span>Select Partner Insurer (All 16 Leading Companies Available Below)</span>
+          <span>Select Partner Insurer</span>
         </div>
 
         <div className="p-2.5 bg-slate-200/70 dark:bg-navy-900/80 backdrop-blur-xl rounded-2xl border border-slate-300/60 dark:border-white/10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-6xl mx-auto shadow-inner">
@@ -272,7 +309,7 @@ export const Plans = () => {
               <button
                 key={comp.value}
                 onClick={() => setActiveCompanyFilter(comp.value)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all duration-300 cursor-pointer flex items-center space-x-1.5 ${
+                className={`px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl flex items-center space-x-2 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg active:scale-95 ${
                   isActive
                     ? 'bg-gradient-to-r from-amber-500 via-[#f97316] to-amber-500 text-white shadow-md font-extrabold scale-[1.03] border border-amber-300/50'
                     : 'bg-white/60 dark:bg-navy-950/40 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-navy-800/80 border border-transparent hover:border-slate-300/60 dark:hover:border-white/10'
@@ -296,12 +333,18 @@ export const Plans = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {finalFilteredPlans.map((plan) => {
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+        >
+          {finalFilteredPlans.slice(0, visiblePlansCount).map((plan) => {
             return (
-              <div
+              <motion.div
+                variants={itemVariants}
                 key={plan.id}
-                className="bg-white dark:bg-navy-950 rounded-[32px] p-6 sm:p-7 flex flex-col justify-between border border-slate-200/50 dark:border-white/5 shadow-sm hover:shadow-xl transition-all duration-300 text-left relative overflow-hidden group"
+                className="bg-white dark:bg-navy-950 rounded-[32px] p-6 sm:p-7 flex flex-col justify-between border border-slate-200/50 dark:border-white/5 shadow-sm hover:shadow-2xl hover:scale-[1.04] hover:-translate-y-2 hover:border-[#f97316]/30 hover:shadow-[0_15px_35px_rgba(216,75,0,0.12)] dark:hover:shadow-[0_15px_35px_rgba(216,75,0,0.25)] transition-all duration-400 text-left relative overflow-hidden group"
               >
                 <div>
                   {/* Logo alignment centered - wide horizontal box to make logo big and completely visible */}
@@ -342,7 +385,7 @@ export const Plans = () => {
                         {plan.coverageLabel || 'GLOBAL COVER'}
                       </p>
                       <p className="text-navy-950 dark:text-white font-black text-2xl mt-1.5 font-sans">
-                        {plan.coverageAmount}
+                        <AnimatedCounter value={plan.coverageAmount} />
                       </p>
                     </div>
                     <div>
@@ -350,7 +393,7 @@ export const Plans = () => {
                         STARTING PREMIUM
                       </p>
                       <p className="text-[#f97316] dark:text-amber-400 font-black text-3xl mt-1.5 font-sans">
-                        {plan.premiumStartsFrom || `₹${plan.premiumMonthly}/month*`}
+                        <AnimatedCounter value={plan.premiumStartsFrom || `₹${plan.premiumMonthly}/month*`} />
                       </p>
                     </div>
                   </div>
@@ -400,9 +443,21 @@ export const Plans = () => {
                     <span className="text-white/80 tracking-tighter">»</span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
+        </motion.div>
+      )}
+
+      {/* Show More Button */}
+      {finalFilteredPlans.length > visiblePlansCount && (
+        <div className="mt-10 flex justify-center">
+          <button 
+            onClick={() => setVisiblePlansCount(prev => prev + 6)}
+            className="px-8 py-3 bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-white/10 rounded-full font-bold text-sm text-[#f97316] hover:bg-orange-50 dark:hover:bg-navy-800 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95"
+          >
+            Show More Plans ↓
+          </button>
         </div>
       )}
 

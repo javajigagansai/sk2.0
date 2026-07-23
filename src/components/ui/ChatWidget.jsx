@@ -217,13 +217,35 @@ export const ChatWidget = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 rounded-full bg-gold-500 hover:bg-gold-600 text-white flex items-center justify-center shadow-xl hover:shadow-gold-500/20 hover:shadow-2xl transition-all cursor-pointer transform hover:scale-[1.05] active:scale-95 duration-200 border border-gold-400/20 relative"
-      >
-        {isOpen ? <FaTimes className="text-lg" /> : <FaComments className="text-xl animate-pulse" />}
-      </button>
+      {/* Floating Buttons Group - Vertically Stacked with Side Tooltips */}
+      <div className="flex flex-col space-y-3 items-end">
+        {/* WhatsApp Button */}
+        <a
+          href="https://wa.me/919840723956?text=Hi%20SK%20Smart%20Investments%2C%20I%20have%20a%20query%20about%20your%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] border border-emerald-400/20 cursor-pointer transition-all duration-300 transform hover:scale-110 active:scale-95 group relative animate-float-1"
+          title="WhatsApp Support"
+        >
+          <FaWhatsapp className="text-2xl transition-transform duration-500 group-hover:rotate-[360deg]" />
+          
+          <span className="absolute right-16 top-1/2 -translate-y-1/2 scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 bg-navy-950 text-white text-xs px-3.5 py-2 rounded-xl font-bold whitespace-nowrap shadow-xl border border-white/10 pointer-events-none origin-right mr-1">
+            Chat on WhatsApp 💬
+          </span>
+        </a>
+
+        {/* Floating Toggle Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-14 h-14 rounded-full bg-gold-500 hover:bg-gold-650 text-white flex items-center justify-center shadow-lg hover:shadow-[0_0_20px_rgba(216,75,0,0.4)] border border-gold-400/20 cursor-pointer transition-all duration-300 transform hover:scale-110 active:scale-95 group relative animate-float-2"
+        >
+          {isOpen ? <FaTimes className="text-lg" /> : <FaComments className="text-xl" />}
+          
+          <span className="absolute right-16 top-1/2 -translate-y-1/2 scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 bg-navy-950 text-white text-xs px-3.5 py-2 rounded-xl font-bold whitespace-nowrap shadow-xl border border-white/10 pointer-events-none origin-right mr-1">
+            Ask AI Assistant 🤖
+          </span>
+        </button>
+      </div>
     </div>
   );
 };

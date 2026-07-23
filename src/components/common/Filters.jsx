@@ -21,10 +21,10 @@ export const Filters = ({ options, activeFilter, onChange, className = '' }) => 
           <button
             key={opt.value}
             onClick={() => onChange(opt.value)}
-            className={`px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-bold rounded-xl transition-all duration-300 flex items-center space-x-2 cursor-pointer ${
+            className={`relative px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-bold rounded-xl transition-all duration-300 flex items-center space-x-2 cursor-pointer transform hover:-translate-y-1 hover:shadow-lg active:scale-95 group overflow-hidden ${
               isActive
-                ? 'bg-gradient-to-r from-amber-500 via-gold-400 to-amber-500 text-navy-950 shadow-md font-extrabold scale-[1.03] border border-amber-300/50'
-                : 'bg-white/60 dark:bg-navy-950/40 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-navy-800/80 border border-transparent hover:border-slate-300/60 dark:hover:border-white/10 hover:shadow-sm'
+                ? 'bg-gradient-to-r from-amber-500 via-gold-400 to-amber-500 text-navy-950 shadow-md font-extrabold scale-[1.03] border-b-2 border-orange-700'
+                : 'bg-white/60 dark:bg-navy-950/40 text-slate-600 dark:text-slate-300 hover:bg-orange-50 dark:hover:bg-orange-500/10 hover:text-orange-600 dark:hover:text-orange-400 hover:shadow-[0_0_15px_rgba(249,115,22,0.3)] border-b-2 border-transparent hover:border-orange-500/50'
             }`}
           >
             {IconComponent && (

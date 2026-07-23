@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
@@ -7,27 +10,38 @@
   --color-gold-100: #ffe5d4;
   --color-gold-200: #ffc7a8;
   --color-gold-300: #ffa270;
-  --color-gold-400: #ff7824;
-  --color-gold-500: #ff5b00; /* Slight more orange */
-  --color-gold-600: #e64a00;
-  --color-gold-700: #c23900;
-  --color-gold-800: #9e2a00;
-  --color-gold-900: #822200;
-  --color-navy-50: #f0f2fb;
-  --color-navy-100: #e1e4f7;
-  --color-navy-200: #c4cbe2;
-  --color-navy-300: #9aa6c9;
-  --color-navy-400: #6f7faa;
-  --color-navy-500: #4d5d8c;
-  --color-navy-600: #394672;
-  --color-navy-700: #2a3459;
-  --color-navy-800: #1c2340;
-  --color-navy-900: #12126a; /* Logo Navy Blue */
-  --color-navy-950: #0a0a40;
+  --color-gold-400: #e65100;
+  --color-gold-500: #d84b00;
+  --color-gold-600: #b83a00;
+  --color-gold-700: #9e2a00;
+  --color-gold-800: #8c2200;
+  --color-gold-900: #701a00;
+  --color-navy-50: #f9f9fa;
+  --color-navy-100: #f1f1f4;
+  --color-navy-200: #e2e2e7;
+  --color-navy-300: #d1d1d6;
+  --color-navy-400: #a1a1aa;
+  --color-navy-500: #71717a;
+  --color-navy-600: #52525b;
+  --color-navy-700: #27272a;
+  --color-navy-800: #18181b;
+  --color-navy-900: #09090b;
+  --color-navy-950: #000000;
 }
 
 :root {
   font-family: 'Poppins', sans-serif;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif !important;
+}
+.font-outfit * {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+.rupee {
+  font-family: 'Outfit', system-ui, sans-serif !important;
 }
 
 body {
@@ -39,8 +53,8 @@ body {
 }
 
 .dark body {
-  background-color: #0a0a40;
-  color: #f1f5f9;
+  background-color: #09090b;
+  color: #f8fafc;
 }
 
 /* Glassmorphism custom components */
@@ -53,11 +67,11 @@ body {
 }
 
 .dark .glass-panel {
-  background: rgba(10, 10, 64, 0.6);
+  background: rgba(15, 15, 15, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 .glass-panel-gold {
@@ -69,11 +83,11 @@ body {
 }
 
 .dark .glass-panel-gold {
-  background: rgba(18, 18, 106, 0.7);
+  background: rgba(24, 24, 24, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(247, 107, 0, 0.2);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 /* Scrollbars */
@@ -87,7 +101,7 @@ body {
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #0a0a40;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -105,17 +119,17 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f76b00 0%, #ff985a 50%, #e50000 100%);
+  background: linear-gradient(135deg, #d84b00 0%, #ff7824 50%, #8c2200 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .premium-gradient {
-  background: linear-gradient(135deg, #12126a 0%, #0a0a40 100%);
+  background: linear-gradient(135deg, #1c1c1c 0%, #000000 100%);
 }
 
 .light-premium-gradient {
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f1f1f4 100%);
 }
 
 /* Rectangular Orange Glow Hover Effect */
@@ -160,5 +174,43 @@ body {
 .glow-nav-item:hover::after {
   transform: translate(-50%, -50%) scale(1);
   opacity: 1;
+}
+
+/* Custom marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  animation-play-state: var(--marquee-play-state, running);
+}
+
+@keyframes float-btn {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float-1 {
+  animation: float-btn 3s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: float-btn 3s ease-in-out infinite 1.5s;
+}
+
+/* Fix select option text visibility in dark/light modes */
+select option {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.dark select option {
+  background-color: #121212 !important;
+  color: #ffffff !important;
 }
 
