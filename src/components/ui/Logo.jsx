@@ -22,7 +22,7 @@ export const Logo = ({ variant = 'horizontal', showTagline = false, className = 
     <div className={`flex flex-col items-start ${className}`}>
       <img
         src="/logo.png" 
-        className={`${scrolled ? 'h-8 sm:h-9' : 'h-11 sm:h-12'} w-auto object-contain transition-all duration-300`} 
+        className={`${scrolled ? 'h-6 sm:h-7' : 'h-8 sm:h-10'} w-auto object-contain transition-all duration-300`} 
         alt="SK Smart Investments" 
       />
       {showTagline && (

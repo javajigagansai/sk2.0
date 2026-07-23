@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatedCounter } from '../Home';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import { useTranslation } from '../../context/LanguageContext';
 import { FaAward, FaCalendarAlt, FaShieldAlt, FaUsers, FaChartLine, FaRegClock, FaTimes, FaSearchPlus, FaHeartbeat, FaHome, FaLinkedin, FaInstagram, FaTrophy } from 'react-icons/fa';
 import { subscribeToCollection } from '../../services/firebaseService';
 
-const SocialButton = ({ href, text, colorClass, bgHoverClass }) => {
+const SocialButton = ({ href, text, colorClass, bgClass, glowClass }) => {
   const [isClicked, setIsClicked] = useState(false);
 
   const handleClick = (e) => {
@@ -14,22 +15,95 @@ const SocialButton = ({ href, text, colorClass, bgHoverClass }) => {
     setTimeout(() => {
       window.open(href, '_blank');
       setIsClicked(false);
-    }, 600); // Fast fill before redirect
+    }, 600);
   };
 
   return (
     <a 
       href={href}
       onClick={handleClick}
-      className={`group relative overflow-hidden inline-flex items-center justify-center py-2 px-4 rounded-xl border ${colorClass} text-[10px] font-extrabold uppercase tracking-wider text-center w-full shadow-sm`}
+      className={`group relative overflow-hidden inline-flex items-center justify-center py-2 px-4 rounded-xl border ${colorClass} text-[10px] font-extrabold uppercase tracking-wider text-center w-full shadow-sm hover:text-white transition-colors duration-500 z-0`}
     >
       <div 
-        className={`absolute top-0 left-0 h-full w-full origin-left ${bgHoverClass} ${
-          isClicked ? 'scale-x-100 transition-transform duration-500 ease-out' : 'scale-x-0 group-hover:scale-x-100 transition-transform duration-[2000ms] ease-linear'
+        className={`absolute top-0 left-0 h-full w-[150%] origin-left rounded-r-[40%] ${bgClass} ${glowClass} -z-10 ${
+          isClicked 
+            ? 'translate-x-0 transition-transform duration-500 ease-out rounded-none w-full' 
+            : '-translate-x-full group-hover:-translate-x-[33%] transition-transform duration-[3000ms] ease-[cubic-bezier(0.1,0.9,0.2,1)]'
         }`}
       />
-      <span className="relative z-10 group-active:scale-95 transition-transform">{text}</span>
+      <span className="relative z-10 transition-transform group-active:scale-95">{text}</span>
     </a>
+  );
+};
+
+const CorePrinciplesScroll = () => {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
+  const principles = [
+    { title: 'Absolute Transparency', desc: 'Zero hidden clauses, clear deductible guides, and upfront premium definitions for total peace of mind.', icon: FaShieldAlt },
+    { title: 'Actuarial Precision', desc: 'Goal-based wealth planners and SIP calculators designed using real-time market data indexes.', icon: FaChartLine },
+    { title: 'Community Advocacy', desc: 'Providing Kanchipuram and wider Tamil Nadu with local, accessible, and personalized financial coaching.', icon: FaUsers },
+    { title: 'Dedicated Claims Desk', desc: 'Pre-sales advice and full post-sales filing support to ensure maximum claim clearance rates.', icon: FaAward }
+  ];
+
+  return (
+    <div ref={containerRef} className="relative h-[300vh] sm:h-[400vh] mt-16 w-full max-w-7xl mx-auto">
+      <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center bg-[#0b0e14] rounded-3xl p-4 sm:p-12 shadow-2xl">
+        <div className="absolute top-12 sm:top-16 left-0 right-0 text-center z-50">
+           <h2 className="text-2xl sm:text-3xl font-bold text-white">Our Core Principles</h2>
+           <p className="text-xs text-slate-400 max-w-md mx-auto mt-2 px-4">Built on trust, actuarial discipline, and long-term client-first relationship planning.</p>
+        </div>
+
+        <div className="relative w-full max-w-4xl mx-auto h-[400px] sm:h-[300px] mt-20 perspective-1000">
+          {principles.map((val, idx) => {
+            const startIn = Math.max(0, (idx - 1) * 0.33);
+            const endIn = idx * 0.33;
+
+            // Mobile Vertical Stacking
+            const yMobile = useTransform(scrollYProgress, [startIn, endIn], ["200%", `${idx * 24}px`]);
+            // Desktop Horizontal Stacking
+            const xDesktop = useTransform(scrollYProgress, [startIn, endIn], ["150%", `${idx * 60}px`]);
+
+            // Subtle scale down for underlying cards
+            const scale = useTransform(scrollYProgress, [startIn, 1], [1, 1 - (principles.length - 1 - idx) * 0.05]);
+
+            const Icon = val.icon;
+            
+            return (
+              <React.Fragment key={idx}>
+                {/* Mobile version */}
+                <motion.div 
+                  className="absolute inset-x-0 mx-auto w-[90%] h-[280px] bg-[#13161f] rounded-2xl p-6 border border-white/5 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] md:hidden flex flex-col justify-center space-y-4"
+                  style={{ y: idx === 0 ? 0 : yMobile, scale, zIndex: idx }}
+                >
+                  <div className="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-xl shrink-0">
+                    <Icon />
+                  </div>
+                  <h3 className="text-sm font-extrabold text-white uppercase tracking-wider">{val.title}</h3>
+                  <p className="text-xs text-slate-400 leading-relaxed font-medium">{val.desc}</p>
+                </motion.div>
+
+                {/* Desktop version */}
+                <motion.div 
+                  className="absolute top-0 bottom-0 my-auto w-[45%] lg:w-[40%] h-[320px] bg-[#13161f] rounded-2xl p-8 border border-white/5 shadow-[-15px_0_40px_rgba(0,0,0,0.7)] hidden md:flex flex-col justify-center space-y-4"
+                  style={{ x: idx === 0 ? 0 : xDesktop, scale, zIndex: idx }}
+                >
+                  <div className="w-14 h-14 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-2xl shrink-0">
+                    <Icon />
+                  </div>
+                  <h3 className="text-sm font-extrabold text-white uppercase tracking-wider">{val.title}</h3>
+                  <p className="text-xs text-slate-400 leading-relaxed font-medium">{val.desc}</p>
+                </motion.div>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -192,37 +266,8 @@ export const About = () => {
         </div>
       </div>
 
-      {/* Core Values Section */}
-      <div className="bg-[#0b0e14] rounded-3xl p-8 sm:p-12 space-y-8 text-center shadow-2xl">
-        <div className="space-y-2">
-          {/* Removed Our Foundation text as requested */}
-          <h2 className="text-2xl font-bold text-white">
-            Our Core Principles
-          </h2>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
-            Built on trust, actuarial discipline, and long-term client-first relationship planning.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-          {[
-            { title: 'Absolute Transparency', desc: 'Zero hidden clauses, clear deductible guides, and upfront premium definitions for total peace of mind.', icon: FaShieldAlt },
-            { title: 'Actuarial Precision', desc: 'Goal-based wealth planners and SIP calculators designed using real-time market data indexes.', icon: FaChartLine },
-            { title: 'Community Advocacy', desc: 'Providing Kanchipuram and wider Tamil Nadu with local, accessible, and personalized financial coaching.', icon: FaUsers },
-            { title: 'Dedicated Claims Desk', desc: 'Pre-sales advice and full post-sales filing support to ensure maximum claim clearance rates.', icon: FaAward }
-          ].map((val, idx) => {
-            const Icon = val.icon;
-            return (
-              <div key={idx} className="bg-[#13161f] hover:bg-white group rounded-2xl p-6 border border-white/5 hover:border-slate-200 space-y-4 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-500 group-hover:bg-gold-500/20 flex items-center justify-center text-xl transition-colors duration-300">
-                  <Icon />
-                </div>
-                <h3 className="text-xs font-extrabold text-white group-hover:text-navy-950 uppercase tracking-wider transition-colors duration-300">{val.title}</h3>
-                <p className="text-[11px] text-slate-400 group-hover:text-slate-600 leading-relaxed font-medium transition-colors duration-300">{val.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      {/* Core Values Section (Sticky Scroll) */}
+      <CorePrinciplesScroll />
 
       {/* Corporate Timeline Section */}
       <div className="space-y-8 text-center pt-8 border-t border-slate-200/50 dark:border-white/5">
@@ -527,8 +572,9 @@ export const About = () => {
             <SocialButton 
               href="https://www.instagram.com/sksmart_investments/"
               text="Follow on Instagram"
-              colorClass="border-pink-500/30 text-pink-500 hover:text-pink-600"
-              bgHoverClass="bg-pink-500/20"
+              colorClass="border-fuchsia-600 text-fuchsia-600 dark:border-fuchsia-500 dark:text-fuchsia-500"
+              bgClass="bg-gradient-to-r from-fuchsia-600 to-pink-500"
+              glowClass="group-hover:shadow-[0_0_20px_rgba(217,70,239,0.5)]"
             />
           </div>
 
@@ -556,8 +602,9 @@ export const About = () => {
             <SocialButton 
               href="https://www.linkedin.com/company/sksmartinvestments/"
               text="Connect on LinkedIn"
-              colorClass="border-blue-500/30 text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300"
-              bgHoverClass="bg-blue-500/20 dark:bg-blue-500/30"
+              colorClass="border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-500"
+              bgClass="bg-gradient-to-r from-blue-700 to-blue-500"
+              glowClass="group-hover:shadow-[0_0_20px_rgba(37,99,235,0.5)]"
             />
           </div>
         </div>

@@ -72,14 +72,14 @@ export const Navbar = () => {
   const showDarkNavbar = !isHome || scrolled;
 
   return (
-    <div className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 max-w-4xl mx-auto' : 'pt-2 sm:pt-4 px-2 sm:px-4 max-w-5xl mx-auto'}`}>
+    <div className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 max-w-5xl lg:max-w-6xl mx-auto' : 'pt-2 sm:pt-4 px-2 sm:px-4 max-w-7xl mx-auto'}`}>
       <nav className={`transition-all duration-500 border backdrop-blur-xl shadow-lg ${scrolled ? 'rounded-full' : 'rounded-2xl'} ${
         showDarkNavbar 
           ? 'border-white/10 bg-black/40 text-white shadow-black/40' 
           : 'border-white/40 bg-white/60 text-black shadow-slate-200/50'
       }`}>
-        <div className={`transition-all duration-500 ${scrolled ? 'px-8 sm:px-10' : 'px-3 sm:px-4 lg:px-6'}`}>
-          <div className={`flex items-center justify-between md:justify-center md:space-x-12 transition-all duration-500 ${scrolled ? 'py-2.5' : 'py-3 sm:py-4'}`}>
+        <div className={`transition-all duration-500 ${scrolled ? 'px-6 sm:px-8' : 'px-3 sm:px-4 lg:px-6'}`}>
+          <div className={`flex items-center justify-between md:justify-center md:space-x-6 lg:space-x-10 transition-all duration-500 ${scrolled ? 'py-1' : 'py-2 sm:py-3'}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
             <Logo showTagline={false} scrolled={scrolled} />
