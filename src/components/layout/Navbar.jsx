@@ -79,14 +79,14 @@ export const Navbar = () => {
           : 'border-white/40 bg-white/60 text-black shadow-slate-200/50'
       }`}>
         <div className="px-3 sm:px-4 lg:px-6">
-          <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-10' : 'h-14'}`}>
+          <div className={`flex items-center justify-between md:justify-center md:space-x-12 transition-all duration-500 ${scrolled ? 'h-12' : 'h-16'}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <Logo showTagline={false} />
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center space-x-6 px-6">
+          <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
