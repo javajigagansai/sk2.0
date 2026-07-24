@@ -37,12 +37,6 @@ const SocialButton = ({ href, text, colorClass, bgClass, glowClass }) => {
 };
 
 const CorePrinciplesScroll = () => {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  });
-
   const principles = [
     { title: 'Absolute Transparency', desc: 'Zero hidden clauses, clear deductible guides, and upfront premium definitions for total peace of mind.', icon: FaShieldAlt },
     { title: 'Actuarial Precision', desc: 'Goal-based wealth planners and SIP calculators designed using real-time market data indexes.', icon: FaChartLine },
@@ -51,57 +45,25 @@ const CorePrinciplesScroll = () => {
   ];
 
   return (
-    <div ref={containerRef} className="relative h-[300vh] sm:h-[400vh] mt-16 w-full max-w-7xl mx-auto">
-      <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center bg-[#0b0e14] rounded-3xl p-4 sm:p-12 shadow-2xl">
-        <div className="absolute top-12 sm:top-16 left-0 right-0 text-center z-50">
-           <h2 className="text-2xl sm:text-3xl font-bold text-white">Our Core Principles</h2>
-           <p className="text-xs text-slate-400 max-w-md mx-auto mt-2 px-4">Built on trust, actuarial discipline, and long-term client-first relationship planning.</p>
-        </div>
+    <div className="w-full max-w-7xl mx-auto mt-16 px-4">
+      <div className="text-center mb-10">
+         <h2 className="text-2xl sm:text-3xl font-serif font-bold uppercase tracking-wider text-navy-950 dark:text-white">Our Core Principles</h2>
+         <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-2">Built on trust, actuarial discipline, and long-term client-first relationship planning.</p>
+      </div>
 
-        <div className="relative w-full max-w-4xl mx-auto h-[400px] sm:h-[300px] mt-20 perspective-1000">
-          {principles.map((val, idx) => {
-            const startIn = Math.max(0, (idx - 1) * 0.33);
-            const endIn = idx * 0.33;
-
-            // Mobile Vertical Stacking
-            const yMobile = useTransform(scrollYProgress, [startIn, endIn], ["200%", `${idx * 24}px`]);
-            // Desktop Horizontal Stacking
-            const xDesktop = useTransform(scrollYProgress, [startIn, endIn], ["150%", `${idx * 60}px`]);
-
-            // Subtle scale down for underlying cards
-            const scale = useTransform(scrollYProgress, [startIn, 1], [1, 1 - (principles.length - 1 - idx) * 0.05]);
-
-            const Icon = val.icon;
-            
-            return (
-              <React.Fragment key={idx}>
-                {/* Mobile version */}
-                <motion.div 
-                  className="absolute inset-x-0 mx-auto w-[90%] h-[280px] bg-[#13161f] rounded-2xl p-6 border border-white/5 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] md:hidden flex flex-col justify-center space-y-4"
-                  style={{ y: idx === 0 ? 0 : yMobile, scale, zIndex: idx }}
-                >
-                  <div className="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-xl shrink-0">
-                    <Icon />
-                  </div>
-                  <h3 className="text-sm font-extrabold text-white uppercase tracking-wider">{val.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed font-medium">{val.desc}</p>
-                </motion.div>
-
-                {/* Desktop version */}
-                <motion.div 
-                  className="absolute top-0 bottom-0 my-auto w-[45%] lg:w-[40%] h-[320px] bg-[#13161f] rounded-2xl p-8 border border-white/5 shadow-[-15px_0_40px_rgba(0,0,0,0.7)] hidden md:flex flex-col justify-center space-y-4"
-                  style={{ x: idx === 0 ? 0 : xDesktop, scale, zIndex: idx }}
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-2xl shrink-0">
-                    <Icon />
-                  </div>
-                  <h3 className="text-sm font-extrabold text-white uppercase tracking-wider">{val.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed font-medium">{val.desc}</p>
-                </motion.div>
-              </React.Fragment>
-            );
-          })}
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {principles.map((val, idx) => {
+          const Icon = val.icon;
+          return (
+            <div key={idx} className="glass-panel dark:glass-panel-gold rounded-2xl p-6 border border-slate-200/50 dark:border-white/5 hover:-translate-y-2 hover:shadow-lg transition-all duration-300 shadow-sm flex flex-col items-center text-center space-y-4">
+              <div className="w-14 h-14 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center text-2xl shrink-0 mb-2">
+                <Icon />
+              </div>
+              <h3 className="text-sm font-extrabold text-navy-950 dark:text-white uppercase tracking-wider">{val.title}</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">{val.desc}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -202,19 +164,37 @@ export const About = () => {
         <div className="grid grid-cols-2 gap-4">
           {stats.map((st, idx) => {
             const Icon = st.icon;
+            let backText = "";
+            if (st.value.includes("22")) backText = "Established since 2002, building lasting client trust and financial security.";
+            else if (st.value.includes("5,000")) backText = "Families and businesses protected across Tamil Nadu.";
+            else if (st.value.includes("150")) backText = "In active insurance coverage and mutual fund investments.";
+            else if (st.value.includes("07-04")) backText = "A historic milestone marking our strategic expansion.";
+
             return (
               <div 
                 key={idx} 
-                className="glass-panel dark:glass-panel-gold rounded-2xl p-5 border border-slate-200/50 dark:border-white/5 text-center flex flex-col items-center justify-center space-y-3 hover:scale-105 transition-transform duration-300 shadow-md"
+                className="group perspective-1000 h-32 sm:h-40 w-full cursor-pointer"
               >
-                <div className="p-3 bg-navy-50 dark:bg-navy-900 rounded-xl text-gold-500">
-                  <Icon className="text-xl" />
-                </div>
-                <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-navy-950 dark:text-white">
-                    <AnimatedCounter value={st.value} />
-                  </h3>
-                  <p className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider mt-1">{st.label}</p>
+                <div className="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+                  {/* Front Side */}
+                  <div className="absolute inset-0 backface-hidden glass-panel dark:glass-panel-gold rounded-2xl p-4 sm:p-5 border border-slate-200/50 dark:border-white/5 text-center flex flex-col items-center justify-center space-y-2 sm:space-y-3 shadow-md">
+                    <div className="p-2 sm:p-3 bg-navy-50 dark:bg-navy-900 rounded-xl text-gold-500">
+                      <Icon className="text-lg sm:text-xl" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-xl font-extrabold text-navy-950 dark:text-white">
+                        <AnimatedCounter value={st.value} />
+                      </h3>
+                      <p className="text-[9px] sm:text-[10px] text-slate-400 uppercase font-semibold tracking-wider mt-1">{st.label}</p>
+                    </div>
+                  </div>
+                  {/* Back Side */}
+                  <div className="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-gold-500 to-orange-600 rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-lg border border-gold-400/30">
+                    <Icon className="text-xl sm:text-2xl text-white/90 mb-2" />
+                    <p className="text-[10px] sm:text-xs font-bold text-white leading-relaxed">
+                      {backText}
+                    </p>
+                  </div>
                 </div>
               </div>
             );
@@ -380,157 +360,125 @@ export const About = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto items-stretch">
           {/* Mrs. Kumutha Krishnamoorthy */}
-          <div className="glass-panel dark:glass-panel-gold rounded-3xl p-6 border border-slate-200/40 dark:border-white/5 flex flex-col items-center text-center space-y-4 transition-all duration-300 shadow-md">
-            <div className="w-24 h-24 rounded-full border-2 border-gold-500 overflow-hidden shadow-lg shrink-0 bg-navy-900">
+          <div className="group relative overflow-hidden rounded-3xl border border-slate-200/40 dark:border-white/10 bg-white/50 dark:bg-navy-900/50 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col xl:flex-row">
+            <div className="w-full xl:w-2/5 relative shrink-0 overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent z-10 xl:bg-gradient-to-r xl:from-transparent xl:to-navy-900/80" />
               <img 
                 src="/kumutha_krishnamoorthy.jpg" 
                 alt="Mrs. Kumutha Krishnamoorthy" 
-                className="w-full h-full object-cover object-[center_12%]"
+                className="w-full h-72 xl:h-full object-cover object-[center_12%] transition-transform duration-700 group-hover:scale-110"
                 onError={(e) => {
                   e.target.style.display = 'none';
-                  e.target.parentNode.innerHTML = '<span class="text-gold-500 text-3xl font-extrabold font-serif">KK</span>';
+                  e.target.parentNode.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-navy-900 text-gold-500 text-5xl font-black font-serif">KK</div>';
                 }}
               />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-navy-950 dark:text-white">Mrs. Kumutha Krishnamoorthy</h3>
-              <p className="text-xs text-gold-500 font-bold uppercase tracking-widest mt-0.5">CEO & Founder</p>
+              <div className="absolute bottom-6 left-6 z-20 xl:hidden">
+                <h3 className="text-2xl font-black text-white drop-shadow-lg font-serif">Mrs. Kumutha Krishnamoorthy</h3>
+                <p className="text-xs text-gold-500 font-bold uppercase tracking-widest mt-1 drop-shadow-md">CEO & Founder</p>
+              </div>
             </div>
             
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
-              Mrs. Kumutha Krishnamoorthy is the visionary CEO & Founder of SK Smart Investments, leading the organization with a strong commitment to integrity, innovation, and customer-first financial services.
-            </p>
-
-            {kumuthaExpanded && (
-              <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm text-left mt-2 space-y-3 pt-4 border-t border-slate-200/30 w-full">
-                <p>
-                  Under her leadership, the company has built a reputation for providing reliable insurance and investment solutions that empower individuals, families, and businesses to achieve long-term financial security.
+            <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between relative z-20 bg-white/80 dark:bg-navy-900/80 backdrop-blur-xl">
+              <div className="hidden xl:block mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
+                <h3 className="text-2xl font-black text-navy-950 dark:text-white group-hover:text-gold-500 transition-colors font-serif">Mrs. Kumutha Krishnamoorthy</h3>
+                <p className="text-xs text-gold-500 font-bold uppercase tracking-widest mt-1">CEO & Founder</p>
+              </div>
+              
+              <div className="space-y-4 relative z-20">
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium italic border-l-2 border-gold-500 pl-4 py-1">
+                  "Leading with integrity, innovation, and a customer-first approach to financial services."
                 </p>
-                <p>
-                  With a passion for excellence and a deep understanding of customer needs, she focuses on creating personalized financial solutions while fostering lasting relationships built on trust, transparency, and professional ethics.
-                </p>
-                <p>
-                  Her leadership continues to drive SK Smart Investments' growth, ensuring every client receives expert guidance, exceptional service, and continuous support throughout their financial journey.
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  The visionary CEO & Founder of SK Smart Investments, guiding the organization in providing reliable insurance and wealth solutions.
                 </p>
                 
-                <div className="pt-2">
-                  <p className="font-extrabold text-[10px] uppercase tracking-wider text-gold-500 text-center mb-2">Professional Highlights</p>
-                  <ul className="list-disc pl-4 space-y-1.5 text-[11px] font-medium">
-                    <li>CEO & Founder of SK Smart Investments.</li>
-                    <li>Leads the company's strategic vision and business growth.</li>
-                    <li>Oversees daily operations with a focus on service excellence.</li>
-                    <li>Champions ethical financial practices and transparent customer relationships.</li>
-                    <li>Dedicated to delivering customized insurance and investment solutions.</li>
-                    <li>Committed to helping individuals and families achieve long-term financial stability.</li>
-                    <li>Focuses on innovation, customer satisfaction, and sustainable business growth.</li>
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-slate-200/20">
-                  <p className="font-extrabold text-[10px] uppercase tracking-wider text-gold-500 text-center mb-2">Professional Experience</p>
-                  <p className="text-[11px] font-bold text-navy-950 dark:text-white uppercase mb-1">CEO & Founder</p>
-                  <p className="text-[10px] text-slate-400 font-semibold mb-2">SK Smart Investments | Kanchipuram, Tamil Nadu</p>
-                  <p className="text-[11px] leading-relaxed font-medium mb-3">
-                    As the CEO & Founder of SK Smart Investments, I oversee the company's strategic vision and daily operations while leading a dedicated team committed to delivering premium insurance and wealth solutions. My focus is on driving innovation, maintaining service excellence, and fostering transparent relationships to ensure long-term value for every client.
-                  </p>
-                  <p className="font-bold text-[10px] text-navy-950 dark:text-white uppercase mb-1.5">Key Responsibilities:</p>
-                  <ul className="list-disc pl-4 space-y-1.5 text-[11px] font-medium">
-                    <li>Define and execute the company's strategic planning and business vision.</li>
-                    <li>Lead daily business operations, promoting a culture of professionalism and client success.</li>
-                    <li>Oversee customized insurance distribution portfolios in partnership with India's leading providers.</li>
-                    <li>Enforce ethical financial standards, complete transparency, and customer-first values.</li>
-                    <li>Support families and businesses in achieving long-term financial security and wealth preservation.</li>
-                    <li>Drive innovative digital portals and tools to simplify policy comparison and issuance.</li>
-                    <li>Champion claims assistance initiatives to ensure a stress-free experience for policyholders.</li>
-                  </ul>
+                <div className={`grid transition-all duration-500 ease-in-out ${kumuthaExpanded ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <div className="overflow-hidden">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed space-y-3 pt-4 border-t border-slate-200/30 dark:border-white/10">
+                      <p>Under her leadership, the company has built a reputation for empowering individuals, families, and businesses to achieve long-term financial security.</p>
+                      <p>With a passion for excellence, she focuses on personalized financial solutions while fostering lasting relationships built on trust and transparency.</p>
+                      <ul className="list-disc pl-4 space-y-1.5 text-[11px] font-medium text-navy-800 dark:text-slate-300 mt-3">
+                        <li>Strategic vision and business growth leader.</li>
+                        <li>Champions ethical financial practices.</li>
+                        <li>Dedicated to customized insurance solutions.</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
-            )}
-
-            <button
-              onClick={() => setKumuthaExpanded(!kumuthaExpanded)}
-              className="text-[10px] font-extrabold text-gold-500 hover:text-gold-600 transition-colors uppercase tracking-wider pt-2 flex items-center space-x-1 cursor-pointer"
-            >
-              <span>{kumuthaExpanded ? 'Show Less' : 'View Full Profile & Experience'}</span>
-            </button>
+              
+              <button
+                onClick={() => setKumuthaExpanded(!kumuthaExpanded)}
+                className="mt-6 flex items-center space-x-3 text-xs font-bold text-navy-950 dark:text-white hover:text-gold-500 transition-colors uppercase tracking-wider group/btn w-max"
+              >
+                <span className="w-8 h-8 rounded-full border border-slate-300 dark:border-white/20 flex items-center justify-center group-hover/btn:border-gold-500 group-hover/btn:bg-gold-500 group-hover/btn:text-white transition-all shadow-sm">
+                  {kumuthaExpanded ? '-' : '+'}
+                </span>
+                <span>{kumuthaExpanded ? 'Collapse Profile' : 'Explore Full Profile'}</span>
+              </button>
+            </div>
           </div>
 
           {/* Mr. Prakash Gajendiran */}
-          <div className="glass-panel dark:glass-panel-gold rounded-3xl p-6 border border-slate-200/40 dark:border-white/5 flex flex-col items-center text-center space-y-4 transition-all duration-300 shadow-md">
-            <div className="w-24 h-24 rounded-full border-2 border-gold-500 overflow-hidden shadow-lg shrink-0 bg-navy-900">
+          <div className="group relative overflow-hidden rounded-3xl border border-slate-200/40 dark:border-white/10 bg-white/50 dark:bg-navy-900/50 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col xl:flex-row">
+            <div className="w-full xl:w-2/5 relative shrink-0 overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent z-10 xl:bg-gradient-to-r xl:from-transparent xl:to-navy-900/80" />
               <img 
                 src="/prakash_gajendiran.jpg" 
                 alt="Mr. Prakash Gajendiran" 
-                className="w-full h-full object-cover object-top"
+                className="w-full h-72 xl:h-full object-cover object-[center_top] transition-transform duration-700 group-hover:scale-110"
                 onError={(e) => {
                   e.target.style.display = 'none';
-                  e.target.parentNode.innerHTML = '<span class="text-gold-500 text-3xl font-extrabold font-serif">PG</span>';
+                  e.target.parentNode.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-navy-900 text-gold-500 text-5xl font-black font-serif">PG</div>';
                 }}
               />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-navy-950 dark:text-white">Mr. Prakash Gajendiran</h3>
-              <p className="text-xs text-gold-500 font-bold uppercase tracking-widest mt-0.5">Founder & CEO</p>
+              <div className="absolute bottom-6 left-6 z-20 xl:hidden">
+                <h3 className="text-2xl font-black text-white drop-shadow-lg font-serif">Mr. Prakash Gajendiran</h3>
+                <p className="text-xs text-gold-500 font-bold uppercase tracking-widest mt-1 drop-shadow-md">Founder & CEO</p>
+              </div>
             </div>
             
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
-              Certified Financial Consultant & Senior Business Associate Leader with over 22 years of experience, serving as Founder & CEO of SK Smart Investments.
-            </p>
-
-            {prakashExpanded && (
-              <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm text-left mt-2 space-y-3 pt-4 border-t border-slate-200/30 w-full">
-                <p>
-                  Throughout his professional journey, he has guided countless clients in making informed financial decisions by offering expert advice on Life Insurance, Health Insurance, Retirement Planning, Tax Saving Strategies, Investment Planning, Mutual Funds, and Wealth Creation.
+            <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between relative z-20 bg-white/80 dark:bg-navy-900/80 backdrop-blur-xl">
+              <div className="hidden xl:block mb-6 border-b border-slate-200 dark:border-white/10 pb-4">
+                <h3 className="text-2xl font-black text-navy-950 dark:text-white group-hover:text-gold-500 transition-colors font-serif">Mr. Prakash Gajendiran</h3>
+                <p className="text-xs text-gold-500 font-bold uppercase tracking-widest mt-1">Founder & CEO</p>
+              </div>
+              
+              <div className="space-y-4 relative z-20">
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium italic border-l-2 border-gold-500 pl-4 py-1">
+                  "Building long-term relationships through trust, transparency, and personalized financial guidance."
                 </p>
-                <p>
-                  Recognized as the No. 1 Senior Business Associate Leader in Kanchipuram, he is also a three-time consecutive Aura Achiever at Tata AIA Life Insurance, reflecting his unwavering commitment to professional excellence, customer satisfaction, and ethical financial practices.
-                </p>
-                <p>
-                  His philosophy is centered on building long-term relationships through trust, transparency, and personalized financial guidance, ensuring every client receives solutions aligned with their unique goals and aspirations.
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Certified Financial Consultant & Senior Business Associate Leader with over 22 years of experience in the industry.
                 </p>
                 
-                <div className="pt-2">
-                  <p className="font-extrabold text-[10px] uppercase tracking-wider text-gold-500 text-center mb-2">Professional Highlights</p>
-                  <ul className="list-disc pl-4 space-y-1.5 text-[11px] font-medium">
-                    <li>22+ Years of Industry Experience.</li>
-                    <li>Certified Financial Consultant.</li>
-                    <li>Founder & CEO – SK Smart Investments.</li>
-                    <li>No. 1 Senior Business Associate Leader – Kanchipuram.</li>
-                    <li>Three-Time Consecutive Aura Achiever – Tata AIA Life Insurance.</li>
-                    <li>Expert in Insurance, Investments, Retirement Planning, Tax Saving, and Wealth Creation.</li>
-                    <li>Dedicated to Ethical Financial Advisory and Long-Term Client Success.</li>
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-slate-200/20">
-                  <p className="font-extrabold text-[10px] uppercase tracking-wider text-gold-500 text-center mb-2">Professional Experience</p>
-                  <p className="text-[11px] font-bold text-navy-950 dark:text-white uppercase mb-1">Founder & CEO</p>
-                  <p className="text-[10px] text-slate-400 font-semibold mb-2">SK Smart Investments | Kanchipuram, Tamil Nadu</p>
-                  <p className="text-[11px] leading-relaxed font-medium mb-3">
-                    As the Founder & CEO of SK Smart Investments, I oversee the company's strategic vision and financial advisory services while leading a dedicated team committed to delivering premium insurance and wealth solutions. My focus is on driving innovation, maintaining service excellence, and fostering transparent relationships to ensure long-term value for every client.
-                  </p>
-                  <p className="font-bold text-[10px] text-navy-950 dark:text-white uppercase mb-1.5">Key Responsibilities:</p>
-                  <ul className="list-disc pl-4 space-y-1.5 text-[11px] font-medium">
-                    <li>Define and execute the company's strategic planning and business vision.</li>
-                    <li>Lead daily business operations, promoting a culture of professionalism and client success.</li>
-                    <li>Oversee customized insurance distribution portfolios in partnership with India's leading providers.</li>
-                    <li>Enforce ethical financial standards, complete transparency, and customer-first values.</li>
-                    <li>Support families and businesses in achieving long-term financial security and wealth preservation.</li>
-                    <li>Drive innovative digital portals and tools to simplify policy comparison and issuance.</li>
-                    <li>Champion claims assistance initiatives to ensure a stress-free experience for policyholders.</li>
-                  </ul>
+                <div className={`grid transition-all duration-500 ease-in-out ${prakashExpanded ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <div className="overflow-hidden">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed space-y-3 pt-4 border-t border-slate-200/30 dark:border-white/10">
+                      <p>Recognized as the No. 1 Senior Business Associate Leader in Kanchipuram and a three-time consecutive Aura Achiever at Tata AIA Life Insurance.</p>
+                      <p>Expert in Life Insurance, Health Insurance, Retirement Planning, Tax Saving Strategies, and Wealth Creation.</p>
+                      <ul className="list-disc pl-4 space-y-1.5 text-[11px] font-medium text-navy-800 dark:text-slate-300 mt-3">
+                        <li>22+ Years of Industry Experience.</li>
+                        <li>No. 1 Senior Business Associate Leader.</li>
+                        <li>Dedicated to Ethical Financial Advisory.</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
-            )}
-
-            <button
-              onClick={() => setPrakashExpanded(!prakashExpanded)}
-              className="text-[10px] font-extrabold text-gold-500 hover:text-gold-600 transition-colors uppercase tracking-wider pt-2 flex items-center space-x-1 cursor-pointer"
-            >
-              <span>{prakashExpanded ? 'Show Less' : 'View Full Profile & Experience'}</span>
-            </button>
+              
+              <button
+                onClick={() => setPrakashExpanded(!prakashExpanded)}
+                className="mt-6 flex items-center space-x-3 text-xs font-bold text-navy-950 dark:text-white hover:text-gold-500 transition-colors uppercase tracking-wider group/btn w-max"
+              >
+                <span className="w-8 h-8 rounded-full border border-slate-300 dark:border-white/20 flex items-center justify-center group-hover/btn:border-gold-500 group-hover/btn:bg-gold-500 group-hover/btn:text-white transition-all shadow-sm">
+                  {prakashExpanded ? '-' : '+'}
+                </span>
+                <span>{prakashExpanded ? 'Collapse Profile' : 'Explore Full Profile'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

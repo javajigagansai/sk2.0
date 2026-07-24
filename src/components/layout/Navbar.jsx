@@ -72,14 +72,14 @@ export const Navbar = () => {
   const showDarkNavbar = !isHome || scrolled;
 
   return (
-    <div className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 max-w-5xl lg:max-w-6xl mx-auto' : 'pt-2 sm:pt-4 px-2 sm:px-4 max-w-7xl mx-auto'}`}>
+    <div className={`${isHome ? 'fixed left-1/2 -translate-x-1/2' : 'sticky mx-auto'} top-0 z-40 transition-all duration-500 ${scrolled ? 'pt-2 px-2 sm:px-4 w-full md:w-max' : 'pt-2 sm:pt-4 px-2 sm:px-4 w-full md:w-max'}`}>
       <nav className={`transition-all duration-500 border backdrop-blur-xl shadow-lg ${scrolled ? 'rounded-full' : 'rounded-2xl'} ${
         showDarkNavbar 
           ? 'border-white/10 bg-black/40 text-white shadow-black/40' 
           : 'border-white/40 bg-white/60 text-black shadow-slate-200/50'
       }`}>
-        <div className={`transition-all duration-500 ${scrolled ? 'px-6 sm:px-8' : 'px-3 sm:px-4 lg:px-6'}`}>
-          <div className={`flex items-center justify-between md:justify-center md:space-x-6 lg:space-x-10 transition-all duration-500 ${scrolled ? 'py-1' : 'py-2 sm:py-3'}`}>
+        <div className={`transition-all duration-500 ${scrolled ? 'px-6 sm:px-8' : 'px-4 sm:px-6 lg:px-8'}`}>
+          <div className={`flex items-center justify-between md:justify-center md:space-x-4 lg:space-x-6 transition-all duration-500 ${scrolled ? 'py-1' : 'py-2 sm:py-3'}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
             <Logo showTagline={false} scrolled={scrolled} />
@@ -110,6 +110,7 @@ export const Navbar = () => {
             <div 
               className="relative"
               ref={dropdownRef}
+              onMouseEnter={() => setShowLangDropdown(true)}
               onMouseLeave={() => setShowLangDropdown(false)}
             >
               <button
@@ -126,21 +127,23 @@ export const Navbar = () => {
               </button>
 
               {showLangDropdown && (
-                <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-navy-900 border border-slate-200/50 dark:border-white/5 rounded-2xl shadow-xl z-50 overflow-hidden text-left text-xs">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => {
-                        setCurrentLang(lang.code);
-                        setShowLangDropdown(false);
-                      }}
-                      className={`w-full px-4 py-2 hover:bg-slate-100 dark:hover:bg-navy-950/40 text-left font-semibold ${
-                        currentLang === lang.code ? 'text-gold-500 bg-gold-500/5' : 'text-navy-950 dark:text-slate-300'
-                      }`}
-                    >
-                      {lang.name}
-                    </button>
-                  ))}
+                <div className="absolute right-0 top-full pt-2 w-32 z-50">
+                  <div className="bg-white dark:bg-navy-900 border border-slate-200/50 dark:border-white/5 rounded-2xl shadow-xl overflow-hidden text-left text-xs">
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.code}
+                        onClick={() => {
+                          setCurrentLang(lang.code);
+                          setShowLangDropdown(false);
+                        }}
+                        className={`w-full px-4 py-2 hover:bg-slate-100 dark:hover:bg-navy-950/40 text-left font-semibold ${
+                          currentLang === lang.code ? 'text-gold-500 bg-gold-500/5' : 'text-navy-950 dark:text-slate-300'
+                        }`}
+                      >
+                        {lang.name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

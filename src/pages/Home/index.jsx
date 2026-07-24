@@ -76,7 +76,7 @@ export const AnimatedCounter = ({ value, duration = 1.5 }) => {
     };
   }, [value, duration]);
 
-  return <span ref={elementRef}>{displayValue || value}</span>;
+  return <span className="font-mono tracking-tighter" ref={elementRef}>{displayValue || value}</span>;
 };
 
 export const Home = () => {
@@ -369,13 +369,13 @@ export const Home = () => {
   ];
 
   return (
-    <div className="relative bg-[#0b0e14] sm:bg-transparent -mt-[80px] sm:mt-0 pt-[80px] sm:pt-0">
+    <div className="relative bg-[#0b0e14] sm:bg-transparent">
       {/* Desktop Parallax Placeholder */}
       <div className="hidden sm:block relative w-full h-screen" />
 
-      {/* Hero Video - In-flow on mobile (aspect-video), Fixed on desktop (h-screen) */}
+      {/* Hero Video - In-flow on mobile, Fixed on desktop (h-screen) */}
       <video 
-        className="w-full aspect-video object-contain sm:object-cover sm:fixed sm:top-0 sm:left-0 sm:w-full sm:h-screen sm:-z-20 pointer-events-none" 
+        className="w-full aspect-[21/9] sm:aspect-auto object-cover object-top sm:object-center sm:fixed sm:top-0 sm:left-0 sm:w-full sm:h-screen sm:-z-20 pointer-events-none" 
         autoPlay 
         loop 
         muted 
@@ -391,7 +391,7 @@ export const Home = () => {
              <span className="text-xs font-bold text-gold-500 uppercase tracking-widest">
                Excellence by the numbers
              </span>
-             <h2 className="text-3xl sm:text-4xl font-serif text-white">
+             <h2 className="text-3xl sm:text-4xl font-serif uppercase tracking-wider text-white">
                Our Legacy of Protection & Growth
              </h2>
              <p className="text-slate-400 text-sm max-w-2xl mx-auto">
@@ -405,18 +405,18 @@ export const Home = () => {
               return (
                 <div 
                   key={idx} 
-                  className="bg-[#13161f] hover:bg-white group rounded-2xl p-8 flex flex-col items-start justify-center border border-white/5 hover:border-slate-200 shadow-2xl hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
+                  className="bg-white hover:bg-gold-500 group rounded-2xl p-8 flex flex-col items-start justify-center border border-slate-200 hover:border-gold-500 shadow-xl hover:-translate-y-2 hover:shadow-gold-500/30 transition-all duration-300"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-navy-900/50 group-hover:bg-gold-500/10 flex items-center justify-center text-gold-500 mb-6 border border-white/5 group-hover:border-gold-500/20 transition-colors">
-                    <Icon className="text-lg" />
+                  <div className="w-14 h-14 rounded-2xl bg-gold-500/10 group-hover:bg-white/20 flex items-center justify-center text-gold-500 group-hover:text-white mb-6 transition-colors shadow-sm">
+                    <Icon className="text-2xl" />
                   </div>
-                  <h3 className="text-3xl sm:text-4xl font-serif font-black text-white group-hover:text-navy-950 transition-colors mb-2">
+                  <h3 className="text-3xl sm:text-4xl font-serif font-black text-navy-950 group-hover:text-white transition-colors mb-2">
                     <AnimatedCounter value={stat.number} />
                   </h3>
-                  <p className="text-[10px] sm:text-xs text-slate-400 group-hover:text-slate-500 font-bold uppercase tracking-wider transition-colors mb-2">
+                  <p className="text-[10px] sm:text-xs text-slate-500 group-hover:text-white/90 font-bold uppercase tracking-wider transition-colors mb-2">
                     {stat.label}
                   </p>
-                  <p className="text-xs text-slate-500 group-hover:text-slate-600 transition-colors leading-relaxed">
+                  <p className="text-xs text-slate-600 group-hover:text-white/80 transition-colors leading-relaxed">
                     {idx === 0 && "Industry-leading successful claim settlement ratio."}
                     {idx === 1 && "Total financial value of claims honored seamlessly."}
                     {idx === 2 && "Families and businesses trusting us with their future."}
@@ -435,7 +435,7 @@ export const Home = () => {
       {/* Educational Section: What is Insurance & Types */}
       <section className="max-w-7xl mx-auto px-4 py-4 text-left space-y-6">
         <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-serif font-extrabold uppercase tracking-wider text-navy-950 dark:text-white">
             {t('what_is_ins_title')}
           </h2>
           <p className="text-xs text-slate-500 max-w-xl mx-auto">
@@ -444,45 +444,30 @@ export const Home = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
-              <FaShieldAlt className="text-xl text-gold-500" />
-            </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_1_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
-              {t('card_1_desc')}
-            </p>
-          </div>
-
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
-              <FaHeartbeat className="text-xl text-gold-500" />
-            </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_2_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
-              {t('card_2_desc')}
-            </p>
-          </div>
-
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
-              <FaUserShield className="text-xl text-gold-500" />
-            </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_3_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
-              {t('card_3_desc')}
-            </p>
-          </div>
-
-          <div className="glass-panel rounded-2xl p-5 border border-slate-200/40 dark:border-white/5 space-y-3 hover:bg-[#0b0e14] group transition-colors duration-300 cursor-pointer">
-            <div className="p-3 bg-navy-500/10 text-navy-950 dark:text-white rounded-xl inline-block group-hover:bg-gold-500/20 transition-colors">
-              <FaCar className="text-xl text-gold-500" />
-            </div>
-            <h3 className="text-xs font-bold text-navy-950 dark:text-white uppercase tracking-wider group-hover:text-white transition-colors">{t('card_4_title')}</h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed group-hover:text-slate-400 transition-colors">
-              {t('card_4_desc')}
-            </p>
-          </div>
+          {[
+            { icon: FaShieldAlt, titleKey: 'card_1_title', descKey: 'card_1_desc' },
+            { icon: FaHeartbeat, titleKey: 'card_2_title', descKey: 'card_2_desc' },
+            { icon: FaUserShield, titleKey: 'card_3_title', descKey: 'card_3_desc' },
+            { icon: FaCar, titleKey: 'card_4_title', descKey: 'card_4_desc' }
+          ].map((card, idx) => {
+            const Icon = card.icon;
+            return (
+              <div 
+                key={idx} 
+                className="bg-[#13161f] hover:bg-white group rounded-2xl p-8 text-left hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-white/5 hover:border-slate-200 shadow-xl flex flex-col items-start justify-start space-y-4 cursor-pointer"
+              >
+                <div className="w-14 h-14 bg-[#1a1f2e] group-hover:bg-gold-500/10 text-gold-500 flex items-center justify-center rounded-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 border border-gold-500/20 shadow-lg">
+                  <Icon className="text-2xl" />
+                </div>
+                <h3 className="text-xl font-serif font-black text-white group-hover:text-navy-950 transition-colors">
+                  {t(card.titleKey)}
+                </h3>
+                <p className="text-xs text-slate-400 group-hover:text-slate-600 transition-colors leading-relaxed">
+                  {t(card.descKey)}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -494,9 +479,9 @@ export const Home = () => {
           <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400 bg-gold-500/10 rounded-full border border-gold-500/20">
             Connected Insurers
           </span>
-          <h3 className="text-2xl font-black text-navy-950 dark:text-white mt-2">
+          <h2 className="text-2xl sm:text-3xl font-serif font-extrabold uppercase tracking-wider text-navy-950 dark:text-white mt-2">
             Our 16 Partner Networks
-          </h3>
+          </h2>
           <p className="text-slate-500 dark:text-slate-400 text-xs mt-1.5 font-medium">
             Hover directly over the logos box to control speed & direction dynamically
           </p>
@@ -564,7 +549,7 @@ export const Home = () => {
       <section className="w-full bg-[#0b0e14] py-10 border-t border-white/5 shadow-2xl relative z-10">
         <div className="max-w-7xl mx-auto px-4 space-y-8">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-serif text-white mt-2">
+            <h2 className="text-3xl sm:text-4xl font-serif uppercase tracking-wider text-white mt-2">
               Why SK Smart is Chosen by Global Executives
             </h2>
           </div>
@@ -575,10 +560,10 @@ export const Home = () => {
               return (
                 <div
                   key={idx}
-                  className="relative bg-[#13161f] hover:bg-white group rounded-2xl pt-10 px-8 pb-8 mt-6 text-left space-y-4 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/5 hover:border-slate-200 shadow-2xl"
+                  className="bg-[#13161f] hover:bg-white group rounded-2xl p-8 text-left hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 border border-white/5 hover:border-slate-200 shadow-xl flex flex-col items-start justify-start space-y-4"
                 >
-                  <div className="absolute -top-6 left-8 w-12 h-12 bg-[#1a1f2e] group-hover:bg-gold-500/10 text-gold-500 flex items-center justify-center rounded-xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 border border-gold-500/20 shadow-lg">
-                    <Icon className="text-xl" />
+                  <div className="w-14 h-14 bg-[#1a1f2e] group-hover:bg-gold-500/10 text-gold-500 flex items-center justify-center rounded-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 border border-gold-500/20 shadow-lg">
+                    <Icon className="text-2xl" />
                   </div>
                   <h3 className="text-xl font-serif font-black text-white group-hover:text-navy-950 transition-colors">
                     {val.title}
@@ -599,7 +584,7 @@ export const Home = () => {
         <div className="max-w-7xl mx-auto px-4 space-y-8">
           <div className="text-center space-y-3">
             <span className="text-xs font-bold text-gold-500 dark:text-gold-400 uppercase tracking-widest">Reviews</span>
-            <h2 className="text-2xl sm:text-3xl font-bold">{t('reviews_title')}</h2>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold uppercase tracking-wider text-navy-950 dark:text-white">{t('reviews_title')}</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               {t('reviews_subtitle')}
             </p>
